@@ -13,7 +13,21 @@
 
 <h2>Charger le backlog</h2>
 <p th:if="${erreur}" th:text="${erreur}" style="color: red;"></p>
+
 <form action="/backlog" method="post" enctype="multipart/form-data">
+
+    <!-- Choix de la règle de validation -->
+    <label for="regle">Règle de validation :</label>
+    <select id="regle" name="regle" required>
+        <option value="STRICTE">Stricte (unanimité)</option>
+        <option value="MEDIANE">Médiane</option>
+    </select>
+
+    <p>
+        Au premier tour de chaque fonctionnalité,
+        l'unanimité est obligatoire.
+    </p>
+
     <input type="file" name="fichier" accept=".json" required>
     <button type="submit">Charger</button>
 </form>
