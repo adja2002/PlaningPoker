@@ -7,6 +7,7 @@ public class Fonctionnalite {
 
     private String id;
     private String titre;
+    private String difficulte;
 
     /**
      * Crée une fonctionnalité vide.
@@ -26,7 +27,9 @@ public class Fonctionnalite {
     }
 
     /**
-     * @return l'identifiant de la fonctionnalité
+     * Retourne l'identifiant de la fonctionnalité.
+     *
+     * @return l'identifiant
      */
     public String getId() { return id; }
 
@@ -38,7 +41,9 @@ public class Fonctionnalite {
     public void setId(String id) { this.id = id; }
 
     /**
-     * @return le titre de la fonctionnalité
+     * Retourne le titre de la fonctionnalité.
+     *
+     * @return le titre
      */
     public String getTitre() { return titre; }
 
@@ -48,4 +53,20 @@ public class Fonctionnalite {
      * @param titre le nouveau titre
      */
     public void setTitre(String titre) { this.titre = titre; }
+
+    /**
+     * Retourne la difficulté estimée par les joueurs.
+     *
+     * @return la difficulté estimée
+     */
+    public String getDifficulte() { return difficulte; }
+
+    /**
+     * Enregistre la difficulté validée par les joueurs.
+     *
+     * @param difficulte la difficulté retenue
+     */
+    public void setDifficulte(String difficulte) {
+        this.difficulte = difficulte;
+    }
 }
