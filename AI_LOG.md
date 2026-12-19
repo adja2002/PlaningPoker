@@ -96,3 +96,9 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 - **Résultat** :
 - **Ce que nous avons vérifié** :
 - **Ce que nous avons changé ou rejeté, et pourquoi** :
+### 2026-12-19 : sauvegarde de la partie avec la carte café (US-08)
+
+- **Demande (résumé fidèle)** : détecter lorsque tous les joueurs choisissent la carte café et permettre la sauvegarde de la partie au format JSON.
+- **Résultat** : fonctionnalité intégrée.
+- **Ce que nous avons vérifié** : les 19 tests existants sont passés. Essai manuel avec deux joueurs, téléchargement du fichier JSON et vérification de la conservation des joueurs, de la règle et de la première estimation.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : [indiquer les modifications réellement apportées ou préciser si aucune proposition n'a été rejetée].
