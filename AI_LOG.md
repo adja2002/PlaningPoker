@@ -102,3 +102,10 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 - **Résultat** : fonctionnalité intégrée.
 - **Ce que nous avons vérifié** : les 19 tests existants sont passés. Essai manuel avec deux joueurs, téléchargement du fichier JSON et vérification de la conservation des joueurs, de la règle et de la première estimation.
 - **Ce que nous avons changé ou rejeté, et pourquoi** : [indiquer les modifications réellement apportées ou préciser si aucune proposition n'a été rejetée].
+
+### 2026-12-19 : reprise d'une partie sauvegardée (US-09)
+
+- **Demande (résumé fidèle)** : permettre aux joueurs de reprendre une partie à partir d'un fichier de sauvegarde JSON depuis le menu principal.
+- **Résultat** : fonctionnalité intégrée.
+- **Ce que nous avons vérifié** : chargement du fichier de sauvegarde et reprise de la partie avec les informations précédemment enregistrées.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : [préciser les éventuelles modifications apportées ou indiquer qu'aucune proposition n'a été rejetée].
