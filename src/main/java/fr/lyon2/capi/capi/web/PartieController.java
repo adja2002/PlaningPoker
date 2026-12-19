@@ -105,17 +105,17 @@ public class PartieController {
             // Enregistrer la règle choisie
             partie.setRegle(regle);
 
-            // Commencer au premier tour
-            partie.reinitialiserTour();
+            // Recommencer au début du backlog
+            partie.reinitialiserProgression();
 
             session.setAttribute("backlog", backlog);
 
-            // Un nouveau backlog démarre un nouveau tour
+            // Supprimer les anciens votes
             session.removeAttribute("tour");
 
             model.addAttribute("backlog", backlog);
             model.addAttribute("fonctionnalite",
-                    backlog.premiereFonctionnalite());
+                    partie.fonctionnaliteActuelle(backlog));
 
             return "backlog";
 
@@ -145,6 +145,11 @@ public class PartieController {
             return "redirect:/";
         }
 
+        // Vérifier si toutes les fonctionnalités sont estimées
+        if (partie.estTerminee(backlog)) {
+            return "redirect:/fin";
+        }
+
         // Créer un tour si aucun tour n'existe
         if (tour == null) {
             tour = new Tour(partie.getJoueurs());
@@ -158,12 +163,20 @@ public class PartieController {
 
         model.addAttribute("joueur", tour.joueurQuiVote());
         model.addAttribute("cartes", Tour.CARTES);
-        model.addAttribute("fonctionnalite",
-                backlog.premiereFonctionnalite());
 
-        // Envoyer la règle et le numéro du tour à la page HTML
+        // Afficher la fonctionnalité actuelle
+        model.addAttribute("fonctionnalite",
+                partie.fonctionnaliteActuelle(backlog));
+
         model.addAttribute("regle", partie.getRegle());
         model.addAttribute("numeroTour", partie.getNumeroTour());
+
+        // Afficher la progression dans le backlog
+        model.addAttribute("numeroFonctionnalite",
+                partie.getIndexFonctionnalite() + 1);
+
+        model.addAttribute("totalFonctionnalites",
+                backlog.getFonctionnalites().size());
 
         return "vote";
     }
@@ -211,6 +224,10 @@ public class PartieController {
             return "redirect:/";
         }
 
+        if (partie.estTerminee(backlog)) {
+            return "redirect:/fin";
+        }
+
         if (tour == null || !tour.estTermine()) {
             return "redirect:/vote";
         }
@@ -227,13 +244,21 @@ public class PartieController {
 
         model.addAttribute("joueurs", partie.getJoueurs());
         model.addAttribute("votes", votes);
-        model.addAttribute("fonctionnalite",
-                backlog.premiereFonctionnalite());
 
-        // Envoyer le résultat à la page HTML
+        model.addAttribute("fonctionnalite",
+                partie.fonctionnaliteActuelle(backlog));
+
         model.addAttribute("resultat", resultat);
         model.addAttribute("regle", partie.getRegle());
         model.addAttribute("numeroTour", partie.getNumeroTour());
+
+        // Vérifier si on est sur la dernière fonctionnalité
+        boolean derniereFonctionnalite =
+                partie.getIndexFonctionnalite()
+                        == backlog.getFonctionnalites().size() - 1;
+
+        model.addAttribute("derniereFonctionnalite",
+                derniereFonctionnalite);
 
         return "revelation";
     }
@@ -249,9 +274,14 @@ public class PartieController {
 
         Partie partie = (Partie) session.getAttribute("partie");
         Tour tour = (Tour) session.getAttribute("tour");
+        Backlog backlog = (Backlog) session.getAttribute("backlog");
 
-        if (partie == null || session.getAttribute("backlog") == null) {
+        if (partie == null || backlog == null) {
             return "redirect:/";
+        }
+
+        if (partie.estTerminee(backlog)) {
+            return "redirect:/fin";
         }
 
         if (tour == null || !tour.estTermine()) {
@@ -276,5 +306,88 @@ public class PartieController {
         session.removeAttribute("tour");
 
         return "redirect:/vote";
+    }
+
+    /**
+     * Enregistre la difficulté validée et passe
+     * à la fonctionnalité suivante.
+     *
+     * @param session contient les informations de la partie
+     * @return une redirection vers le vote ou la fin de partie
+     */
+    @PostMapping("/fonctionnalite-suivante")
+    public String fonctionnaliteSuivante(HttpSession session) {
+
+        Partie partie = (Partie) session.getAttribute("partie");
+        Backlog backlog = (Backlog) session.getAttribute("backlog");
+        Tour tour = (Tour) session.getAttribute("tour");
+
+        if (partie == null || backlog == null) {
+            return "redirect:/";
+        }
+
+        // Vérifier si la partie est déjà terminée
+        if (partie.estTerminee(backlog)) {
+            return "redirect:/fin";
+        }
+
+        // Vérifier si tous les joueurs ont voté
+        if (tour == null || !tour.estTermine()) {
+            return "redirect:/vote";
+        }
+
+        // Récupérer le résultat du vote
+        MoteurRegles.Resultat resultat = MoteurRegles.evaluer(
+                tour.reveler(),
+                partie.getRegle(),
+                partie.getNumeroTour()
+        );
+
+        // Ne pas avancer si l'estimation est refusée
+        if (!resultat.valide()) {
+            return "redirect:/revelation";
+        }
+
+        // Enregistrer la difficulté et avancer dans le backlog
+        partie.validerFonctionnalite(backlog, resultat.valeur());
+
+        // Supprimer les votes de la fonctionnalité précédente
+        session.removeAttribute("tour");
+
+        // Si toutes les fonctionnalités sont estimées
+        if (partie.estTerminee(backlog)) {
+            return "redirect:/fin";
+        }
+
+        return "redirect:/vote";
+    }
+
+    /**
+     * Affiche le bilan de la partie avec les difficultés estimées.
+     *
+     * @param session contient les informations de la partie
+     * @param model les données envoyées à la page HTML
+     * @return la page de fin de partie ou une redirection
+     */
+    @GetMapping("/fin")
+    public String finPartie(HttpSession session, Model model) {
+
+        Partie partie = (Partie) session.getAttribute("partie");
+        Backlog backlog = (Backlog) session.getAttribute("backlog");
+
+        if (partie == null || backlog == null) {
+            return "redirect:/";
+        }
+
+        // Empêcher l'accès au bilan avant la fin de la partie
+        if (!partie.estTerminee(backlog)) {
+            return "redirect:/vote";
+        }
+
+        model.addAttribute("backlog", backlog);
+        model.addAttribute("regle", partie.getRegle());
+        model.addAttribute("joueurs", partie.getJoueurs());
+
+        return "fin";
     }
 }
