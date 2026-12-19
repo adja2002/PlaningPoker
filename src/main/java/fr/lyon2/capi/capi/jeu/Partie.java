@@ -160,4 +160,59 @@ public class Partie {
         indexFonctionnalite = 0;
         reinitialiserTour();
     }
+
+    /**
+     * Reprend une partie à partir des informations sauvegardées.
+     *
+     * @param pseudos les pseudos des joueurs
+     * @param regle la règle choisie
+     * @param numeroTour le numéro du tour sauvegardé
+     * @param indexFonctionnalite la position dans le backlog
+     * @param backlog le backlog sauvegardé
+     * @return la partie restaurée
+     * @throws IllegalArgumentException si les informations sont invalides
+     */
+    public static Partie reprendre(
+            List<String> pseudos,
+            MoteurRegles.Regle regle,
+            int numeroTour,
+            int indexFonctionnalite,
+            Backlog backlog) {
+
+        // Vérifier la règle de validation
+        if (regle == null) {
+            throw new IllegalArgumentException("Règle invalide");
+        }
+
+        // Vérifier le numéro du tour
+        if (numeroTour < 1) {
+            throw new IllegalArgumentException("Numéro du tour invalide");
+        }
+
+        // Vérifier le contenu du backlog
+        if (backlog == null || backlog.getFonctionnalites() == null
+                || backlog.getFonctionnalites().isEmpty()) {
+
+            throw new IllegalArgumentException("Backlog invalide");
+        }
+
+        // Vérifier la position dans le backlog
+        if (indexFonctionnalite < 0 ||
+                indexFonctionnalite >= backlog.getFonctionnalites().size()) {
+
+            throw new IllegalArgumentException(
+                    "Position de la fonctionnalité invalide"
+            );
+        }
+
+        // Créer la partie avec les joueurs sauvegardés
+        Partie partie = new Partie(pseudos);
+
+        // Restaurer les informations de la partie
+        partie.regle = regle;
+        partie.numeroTour = numeroTour;
+        partie.indexFonctionnalite = indexFonctionnalite;
+
+        return partie;
+    }
 }
