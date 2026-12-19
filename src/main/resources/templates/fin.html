@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Fin de partie - CAPI</title>
+</head>
+<body>
+
+<h1>Partie terminée !</h1>
+
+<p>Toutes les fonctionnalités ont été estimées.</p>
+
+<!-- Informations sur la partie -->
+<p>
+    Projet :
+    <strong th:text="${backlog.projet}"></strong>
+</p>
+
+<p>
+    Règle choisie :
+    <strong th:text="${regle}"></strong>
+</p>
+
+<p>
+    Nombre de joueurs :
+    <strong th:text="${joueurs.size()}"></strong>
+</p>
+
+<h2>Résultats des estimations</h2>
+
+<!-- Afficher les difficultés de toutes les fonctionnalités -->
+<table border="1">
+
+    <tr>
+        <th>Identifiant</th>
+        <th>Fonctionnalité</th>
+        <th>Difficulté estimée</th>
+    </tr>
+
+    <tr th:each="fonctionnalite : ${backlog.fonctionnalites}">
+        <td th:text="${fonctionnalite.id}"></td>
+        <td th:text="${fonctionnalite.titre}"></td>
+        <td th:text="${fonctionnalite.difficulte}"></td>
+    </tr>
+
+</table>
+
+<br>
+
+<!-- Revenir au menu principal -->
+<a href="/">Nouvelle partie</a>
+
+</body>
+</html>
