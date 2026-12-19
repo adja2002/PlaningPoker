@@ -24,16 +24,32 @@
 
 <!-- Si l'estimation est validée -->
 <div th:if="${resultat.valide()}">
+
     <h3 style="color: green;">Estimation validée !</h3>
 
     <p>
         Difficulté estimée :
         <strong th:text="${resultat.valeur()}"></strong>
     </p>
+
+    <!-- Passer à la fonctionnalité suivante ou terminer la partie -->
+    <form action="/fonctionnalite-suivante" method="post">
+
+        <button type="submit" th:unless="${derniereFonctionnalite}">
+            Fonctionnalité suivante
+        </button>
+
+        <button type="submit" th:if="${derniereFonctionnalite}">
+            Terminer la partie
+        </button>
+
+    </form>
+
 </div>
 
 <!-- Si l'estimation n'est pas validée -->
 <div th:unless="${resultat.valide()}">
+
     <h3 style="color: red;">Estimation non validée</h3>
 
     <p>Discutez entre vous avant de recommencer le vote.</p>
@@ -41,6 +57,7 @@
     <form action="/nouveau-tour" method="post">
         <button type="submit">Nouveau tour</button>
     </form>
+
 </div>
 
 </body>
