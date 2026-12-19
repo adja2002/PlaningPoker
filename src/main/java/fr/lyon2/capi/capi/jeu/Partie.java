@@ -16,6 +16,9 @@ public class Partie {
     // Chaque fonctionnalité commence au premier tour
     private int numeroTour = 1;
 
+    // Position de la fonctionnalité actuelle dans le backlog
+    private int indexFonctionnalite = 0;
+
     /**
      * Crée une partie à partir des pseudos des joueurs.
      *
@@ -27,17 +30,22 @@ public class Partie {
         if (pseudos == null || pseudos.isEmpty()) {
             throw new IllegalArgumentException("Il faut au moins un joueur");
         }
+
         this.joueurs = pseudos.stream().map(Joueur::new).toList();
     }
 
     /**
-     * @return la liste des joueurs de la partie
+     * Retourne les joueurs de la partie.
+     *
+     * @return la liste des joueurs
      */
     public List<Joueur> getJoueurs() {
         return joueurs;
     }
 
     /**
+     * Retourne le nombre de joueurs.
+     *
      * @return le nombre de joueurs
      */
     public int getNombreJoueurs() {
@@ -45,7 +53,9 @@ public class Partie {
     }
 
     /**
-     * @return la règle de validation choisie
+     * Retourne la règle choisie.
+     *
+     * @return la règle de validation
      */
     public MoteurRegles.Regle getRegle() {
         return regle;
@@ -61,7 +71,9 @@ public class Partie {
     }
 
     /**
-     * @return le numéro du tour actuel
+     * Retourne le numéro du tour actuel.
+     *
+     * @return le numéro du tour
      */
     public int getNumeroTour() {
         return numeroTour;
@@ -75,9 +87,77 @@ public class Partie {
     }
 
     /**
-     * Remet le numéro du tour à 1 pour une nouvelle fonctionnalité.
+     * Remet le numéro du tour à 1.
      */
     public void reinitialiserTour() {
         numeroTour = 1;
+    }
+
+    /**
+     * Retourne la position de la fonctionnalité actuelle.
+     *
+     * @return l'index de la fonctionnalité
+     */
+    public int getIndexFonctionnalite() {
+        return indexFonctionnalite;
+    }
+
+    /**
+     * Récupère la fonctionnalité à estimer.
+     *
+     * @param backlog le backlog du projet
+     * @return la fonctionnalité actuelle
+     * @throws IllegalStateException si la partie est terminée
+     */
+    public Fonctionnalite fonctionnaliteActuelle(Backlog backlog) {
+
+        if (estTerminee(backlog)) {
+            throw new IllegalStateException("La partie est terminée");
+        }
+
+        return backlog.getFonctionnalites().get(indexFonctionnalite);
+    }
+
+    /**
+     * Enregistre la difficulté validée et passe
+     * à la fonctionnalité suivante.
+     *
+     * @param backlog le backlog du projet
+     * @param difficulte la difficulté retenue
+     * @throws IllegalStateException si la partie est terminée
+     * @throws IllegalArgumentException si la difficulté est absente
+     */
+    public void validerFonctionnalite(Backlog backlog, String difficulte) {
+
+        if (difficulte == null || difficulte.isBlank()) {
+            throw new IllegalArgumentException("Difficulté invalide");
+        }
+
+        // Enregistrer la difficulté
+        fonctionnaliteActuelle(backlog).setDifficulte(difficulte);
+
+        // Passer à la fonctionnalité suivante
+        indexFonctionnalite++;
+
+        // Recommencer au premier tour
+        reinitialiserTour();
+    }
+
+    /**
+     * Vérifie si toutes les fonctionnalités ont été estimées.
+     *
+     * @param backlog le backlog du projet
+     * @return true si la partie est terminée, false sinon
+     */
+    public boolean estTerminee(Backlog backlog) {
+        return indexFonctionnalite >= backlog.getFonctionnalites().size();
+    }
+
+    /**
+     * Recommence au début du backlog.
+     */
+    public void reinitialiserProgression() {
+        indexFonctionnalite = 0;
+        reinitialiserTour();
     }
 }
