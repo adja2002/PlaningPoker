@@ -5,12 +5,29 @@
     <title>CAPI</title>
 </head>
 <body>
+
 <h1>Au tour de <span th:text="${joueur.pseudo}"></span></h1>
+
 <p>Fonctionnalité : <strong th:text="${fonctionnalite.titre}"></strong></p>
+
+<!-- Afficher le numéro du tour -->
+<p>Tour : <strong th:text="${numeroTour}"></strong></p>
+
+<!-- Afficher la règle choisie -->
+<p>Règle choisie : <strong th:text="${regle}"></strong></p>
+
+<!-- Rappeler la règle du premier tour -->
+<p th:if="${numeroTour == 1}">
+    Au premier tour, tous les joueurs doivent choisir
+    la même valeur pour valider l'estimation.
+</p>
+
 <p>Choisissez votre carte. Les autres joueurs ne la verront qu'à la révélation.</p>
+
 <form action="/vote" method="post">
     <button th:each="carte : ${cartes}" type="submit" name="carte"
             th:value="${carte}" th:text="${carte}"></button>
 </form>
+
 </body>
 </html>
