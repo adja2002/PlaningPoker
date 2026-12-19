@@ -2,15 +2,53 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>CAPI</title>
+    <title>Planning Poker - CAPI</title>
 </head>
 <body>
-<h1>CAPI — Planning poker</h1>
+
+<h1>Planning Poker</h1>
+
+<!-- Afficher un message en cas d'erreur -->
+<p th:if="${erreur}" th:text="${erreur}" style="color: red;"></p>
+
+<!-- Création d'une nouvelle partie -->
+<h2>Nouvelle partie</h2>
+
 <form action="/pseudos" method="post">
-    <label>Nombre de joueurs :
-        <input type="number" name="nombreJoueurs" min="1" max="10" required>
-    </label>
-    <button type="submit">Suivant</button>
+
+    <label for="nombreJoueurs">Nombre de joueurs :</label>
+
+    <input type="number"
+           id="nombreJoueurs"
+           name="nombreJoueurs"
+           min="1"
+           max="10"
+           required>
+
+    <button type="submit">Commencer</button>
+
 </form>
+
+<hr>
+
+<!-- Reprise d'une partie sauvegardée -->
+<h2>Reprendre une partie</h2>
+
+<p>Choisissez votre fichier de sauvegarde JSON.</p>
+
+<form action="/reprise" method="post" enctype="multipart/form-data">
+
+    <label for="fichier">Fichier de sauvegarde :</label>
+
+    <input type="file"
+           id="fichier"
+           name="fichier"
+           accept=".json"
+           required>
+
+    <button type="submit">Reprendre la partie</button>
+
+</form>
+
 </body>
 </html>
