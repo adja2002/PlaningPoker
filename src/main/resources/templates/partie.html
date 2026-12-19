@@ -1,35 +1,84 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>CAPI</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Configuration - Planning Poker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Partie créée</h1>
-<p><span th:text="${partie.nombreJoueurs}"></span> joueurs :</p>
-<ul>
-    <li th:each="joueur : ${partie.joueurs}" th:text="${joueur.pseudo}"></li>
-</ul>
 
-<h2>Charger le backlog</h2>
-<p th:if="${erreur}" th:text="${erreur}" style="color: red;"></p>
+<header class="navbar">
+    <a href="/" class="logo">
+        <div class="logo-cartes" aria-hidden="true"></div>
+        <div>Planning <span>Poker</span></div>
+    </a>
+    <a href="/" class="lien-menu">Accueil</a>
+</header>
 
-<form action="/backlog" method="post" enctype="multipart/form-data">
+<main class="conteneur">
 
-    <!-- Choix de la règle de validation -->
-    <label for="regle">Règle de validation :</label>
-    <select id="regle" name="regle" required>
-        <option value="STRICTE">Stricte (unanimité)</option>
-        <option value="MEDIANE">Médiane</option>
-    </select>
+    <section class="presentation">
+        <h1>Configurez votre <span>partie</span></h1>
+        <p>Choisissez votre règle et importez votre backlog.</p>
+    </section>
 
-    <p>
-        Au premier tour de chaque fonctionnalité,
-        l'unanimité est obligatoire.
-    </p>
+    <section class="carte formulaire-centre">
 
-    <input type="file" name="fichier" accept=".json" required>
-    <button type="submit">Charger</button>
-</form>
+        <h2>Votre équipe</h2>
+
+        <div class="liste-joueurs">
+            <span class="badge-joueur"
+                  th:each="joueur : ${partie.joueurs}"
+                  th:text="${joueur.pseudo}">
+            </span>
+        </div>
+
+        <div class="message-erreur"
+             role="alert"
+             th:if="${erreur}"
+             th:text="${erreur}">
+        </div>
+
+        <form action="/backlog"
+              method="post"
+              enctype="multipart/form-data">
+
+            <label for="regle">Règle de validation</label>
+
+            <select id="regle" name="regle" required>
+                <option value="STRICTE">
+                    Stricte — unanimité à chaque tour
+                </option>
+
+                <option value="MEDIANE">
+                    Médiane — à partir du deuxième tour
+                </option>
+            </select>
+
+            <div class="info">
+                Au premier tour de chaque fonctionnalité,
+                l'unanimité est toujours obligatoire.
+            </div>
+
+            <label for="fichier">Importer le backlog JSON</label>
+
+            <input type="file"
+                   id="fichier"
+                   name="fichier"
+                   accept=".json"
+                   required>
+
+            <button type="submit" class="btn">
+                Charger le backlog →
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
 </body>
 </html>

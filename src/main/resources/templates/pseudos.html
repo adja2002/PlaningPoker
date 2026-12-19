@@ -1,18 +1,68 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>CAPI</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Votre équipe - Planning Poker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Pseudos des joueurs</h1>
-<form action="/partie" method="post">
-    <div th:each="i : ${#numbers.sequence(1, nombreJoueurs)}">
-        <label>Joueur <span th:text="${i}"></span> :
-            <input type="text" name="pseudos" required>
-        </label>
-    </div>
-    <button type="submit">Créer la partie</button>
-</form>
+
+<header class="navbar">
+    <a href="/" class="logo">
+        <div class="logo-cartes" aria-hidden="true"></div>
+        <div>Planning <span>Poker</span></div>
+    </a>
+    <a href="/" class="lien-menu">Accueil</a>
+</header>
+
+<main class="conteneur">
+
+    <section class="presentation">
+        <h1>Présentez votre <span>équipe</span></h1>
+        <p>Choisissez un pseudo pour chaque joueur.</p>
+    </section>
+
+    <section class="carte formulaire-centre">
+
+        <h2>Les participants</h2>
+
+        <p>
+            <span th:text="${nombreJoueurs}"></span>
+            joueur(s) dans cette partie
+        </p>
+
+        <form action="/partie" method="post">
+
+            <!-- Un champ pour chaque joueur -->
+            <div class="joueur-ligne"
+                 th:each="i : ${#numbers.sequence(1, nombreJoueurs)}">
+
+                <label class="avatar"
+                       th:for="${'pseudo' + i}"
+                       th:text="${i}">
+                </label>
+
+                <input type="text"
+                       name="pseudos"
+                       th:id="${'pseudo' + i}"
+                       th:placeholder="${'Pseudo du joueur ' + i}"
+                       th:attr="aria-label=${'Pseudo du joueur ' + i}"
+                       pattern=".*\S.*"
+                       maxlength="30"
+                       required>
+            </div>
+
+            <button type="submit" class="btn">
+                Continuer →
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
 </body>
 </html>

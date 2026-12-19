@@ -1,0 +1,1206 @@
+/* Couleurs de l'application */
+:root {
+    --primaire: #6c5ce7;
+    --primaire-fonce: #5141c7;
+    --primaire-clair: #eeebff;
+    --texte: #17203a;
+    --texte-secondaire: #626b82;
+    --fond: #f6f7fc;
+    --blanc: #ffffff;
+    --bordure: #e2e5ef;
+    --succes: #16835d;
+    --erreur: #c7374f;
+    --ombre: 0 12px 35px rgba(36, 39, 85, 0.08);
+}
+
+/* Style général */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+            radial-gradient(circle at 10% 10%, #ede9ff, transparent 35%),
+            radial-gradient(circle at 90% 90%, #e7efff, transparent 35%),
+            var(--fond);
+    color: var(--texte);
+    line-height: 1.6;
+}
+
+/* Barre de navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid var(--bordure);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 750;
+    color: var(--texte);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--primaire);
+}
+
+/* Logo en forme de cartes */
+.logo-cartes {
+    position: relative;
+    width: 40px;
+    height: 42px;
+}
+
+.logo-cartes::before,
+.logo-cartes::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 36px;
+    border-radius: 6px;
+}
+
+.logo-cartes::before {
+    background: #b6aaff;
+    transform: rotate(-15deg);
+    left: 3px;
+    top: 3px;
+}
+
+.logo-cartes::after {
+    background: var(--primaire);
+    transform: rotate(12deg);
+    left: 12px;
+    top: 2px;
+    border: 2px solid white;
+}
+
+/* Lien du menu */
+.lien-menu {
+    text-decoration: none;
+    color: var(--texte-secondaire);
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.lien-menu:hover {
+    color: var(--primaire);
+}
+
+/* Contenu principal */
+.conteneur {
+    width: 90%;
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 65px 0;
+}
+
+/* Présentation de la page */
+.presentation {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.presentation h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 16px;
+}
+
+.presentation h1 span {
+    color: var(--primaire);
+}
+
+.presentation p {
+    color: var(--texte-secondaire);
+    font-size: 17px;
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+/* Cartes de la page d'accueil */
+.grille-accueil {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+}
+
+.carte {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 24px;
+    padding: 36px;
+    box-shadow: var(--ombre);
+    transition: transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.grille-accueil .carte {
+    display: flex;
+    flex-direction: column;
+}
+
+.grille-accueil .carte:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(60, 49, 140, 0.12);
+}
+
+.carte h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.carte p {
+    color: var(--texte-secondaire);
+    margin-bottom: 24px;
+    font-size: 15px;
+}
+
+.grille-accueil form {
+    margin-top: auto;
+}
+
+/* Icônes */
+.icone {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primaire-clair);
+    color: var(--primaire);
+    border-radius: 17px;
+    margin-bottom: 22px;
+}
+
+.icone svg {
+    width: 29px;
+    height: 29px;
+}
+
+.icone-verte {
+    background: #e1f7ee;
+    color: var(--succes);
+}
+
+/* Formulaires */
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    background: #fafbfe;
+    color: var(--texte);
+    font-size: 16px;
+    font-family: inherit;
+    margin-bottom: 20px;
+    transition: 0.2s ease;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primaire);
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.12);
+    background: white;
+}
+
+input[type="file"] {
+    padding: 9px;
+    font-size: 14px;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--primaire-clair);
+    color: var(--primaire-fonce);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 10px;
+}
+
+/* Boutons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 51px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 12px;
+    background: var(--primaire);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn:hover {
+    background: var(--primaire-fonce);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(108, 92, 231, 0.22);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-secondaire {
+    background: var(--blanc);
+    color: var(--primaire-fonce);
+    border: 1px solid var(--primaire);
+}
+
+.btn-secondaire:hover {
+    background: var(--primaire-clair);
+    color: var(--primaire-fonce);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--primaire);
+    outline-offset: 4px;
+}
+
+/* Messages d'erreur */
+.message-erreur {
+    background: #fff0f2;
+    color: var(--erreur);
+    border: 1px solid #ffc9d0;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Pied de page */
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--texte-secondaire);
+    font-size: 13px;
+}
+
+/* Adaptation aux petits écrans */
+@media (max-width: 768px) {
+
+    .grille-accueil {
+        grid-template-columns: 1fr;
+    }
+
+    .conteneur {
+        padding: 40px 0;
+    }
+
+    .carte {
+        padding: 25px;
+    }
+
+    .navbar {
+        padding: 16px 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .presentation h1 {
+        font-size: 32px;
+    }
+
+    .presentation p {
+        font-size: 15px;
+    }
+}
+
+/* Réduire les animations si l'utilisateur le souhaite */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none;
+        animation: none;
+    }
+}
+/* Formulaire centré */
+.formulaire-centre {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Liste des joueurs */
+.joueur-ligne {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.joueur-ligne input {
+    margin-bottom: 0;
+}
+
+.joueur-ligne label {
+    margin-bottom: 0;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primaire-clair);
+    color: var(--primaire-fonce);
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.joueur-ligne:nth-child(3n+2) .avatar {
+    background: #dff7ed;
+    color: #16835d;
+}
+
+.joueur-ligne:nth-child(3n+3) .avatar {
+    background: #fff0db;
+    color: #a74d00;
+}
+
+/* Joueurs de la partie */
+.liste-joueurs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.badge-joueur {
+    padding: 9px 18px;
+    background: var(--primaire-clair);
+    color: var(--primaire-fonce);
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+/* Informations */
+.info {
+    padding: 16px;
+    background: #f0efff;
+    color: #5141a8;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 7px 16px;
+    border-radius: 30px;
+    background: var(--primaire-clair);
+    color: var(--primaire-fonce);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.entete-partie {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+/* Barre de progression */
+.progression {
+    margin-bottom: 30px;
+}
+
+.progression p {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+progress {
+    width: 100%;
+    height: 10px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #ebeaf5;
+    accent-color: var(--primaire);
+}
+
+progress::-webkit-progress-bar {
+    background: #ebeaf5;
+}
+
+progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+    border-radius: 20px;
+}
+
+/* Présentation de la fonctionnalité */
+.fonctionnalite {
+    padding: 25px;
+    text-align: center;
+    background: #f7f6ff;
+    border: 1px solid #e8e4ff;
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.fonctionnalite h2 {
+    margin-bottom: 0;
+    font-size: 23px;
+}
+
+.fonctionnalite small {
+    color: var(--primaire-fonce);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Page de vote */
+.zone-vote {
+    text-align: center;
+}
+
+.zone-vote h2 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.nom-joueur {
+    color: var(--primaire);
+}
+
+/* Cartes de Planning Poker */
+.cartes-vote {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin: 30px 0 15px;
+}
+
+.carte-vote {
+    position: relative;
+    width: 94px;
+    height: 135px;
+    background: white;
+    border: 2px solid #ddd9f7;
+    border-radius: 16px;
+    color: var(--primaire-fonce);
+    font-size: 28px;
+    font-weight: 750;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(67, 55, 140, 0.08);
+    transition: all 0.25s ease;
+}
+
+.carte-vote::before {
+    content: attr(data-valeur);
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    font-size: 12px;
+}
+
+.carte-vote::after {
+    content: attr(data-valeur);
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    font-size: 12px;
+    transform: rotate(180deg);
+}
+
+.carte-vote:hover,
+.carte-vote:focus-visible {
+    transform: translateY(-10px) rotate(-3deg);
+    background: var(--primaire);
+    border-color: var(--primaire);
+    color: white;
+    box-shadow: 0 14px 28px rgba(108, 92, 231, 0.28);
+}
+
+.carte-vote:active {
+    transform: scale(0.95);
+}
+
+.carte-cafe {
+    background: #fff7ed;
+    color: #a74d00;
+    border-color: #fed7aa;
+}
+
+.carte-cafe:hover {
+    background: #b45309;
+    border-color: #b45309;
+}
+
+.carte-question {
+    background: #eef6ff;
+    color: #2563b6;
+    border-color: #bfdbfe;
+}
+
+/* Tableau des résultats */
+.tableau {
+    overflow-x: auto;
+    margin: 25px 0;
+    border-radius: 15px;
+    border: 1px solid var(--bordure);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f3f1ff;
+    color: var(--primaire-fonce);
+    font-size: 14px;
+    text-align: left;
+    padding: 18px;
+}
+
+td {
+    padding: 17px 18px;
+    border-bottom: 1px solid var(--bordure);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #faf9ff;
+}
+
+.valeur-vote {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: var(--primaire-fonce);
+    background: var(--primaire-clair);
+}
+
+/* Résultats */
+.resultat {
+    text-align: center;
+    padding: 28px;
+    border-radius: 18px;
+    margin-top: 25px;
+}
+
+.resultat h2 {
+    margin-bottom: 10px;
+}
+
+.resultat p {
+    margin-bottom: 15px;
+}
+
+.succes {
+    background: #eafaf2;
+    color: #13734c;
+}
+
+.refus {
+    background: #fff1f2;
+    color: #b42340;
+}
+
+.pause {
+    background: #fff6e8;
+    color: #9a4806;
+}
+
+.grande-valeur {
+    font-size: 42px;
+    font-weight: 750;
+    margin: 12px 0;
+}
+
+.grande-icone {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+/* Boutons d'action */
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.actions .btn {
+    width: auto;
+    min-width: 200px;
+}
+
+.btn-vert {
+    background: #16835d;
+}
+
+.btn-vert:hover {
+    background: #106746;
+}
+
+.btn-cafe {
+    background: #b45309;
+}
+
+.btn-cafe:hover {
+    background: #92400e;
+}
+
+/* Bilan final */
+.resume {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.resume-item {
+    text-align: center;
+    padding: 22px;
+    background: #f7f6ff;
+    border-radius: 16px;
+}
+
+.resume-item strong {
+    display: block;
+    font-size: 24px;
+    color: var(--primaire-fonce);
+    overflow-wrap: anywhere;
+}
+
+.resume-item span {
+    font-size: 14px;
+    color: var(--texte-secondaire);
+}
+
+/* Historique des votes */
+details {
+    margin-top: 25px;
+    border: 1px solid var(--bordure);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+summary {
+    cursor: pointer;
+    color: var(--primaire-fonce);
+    font-weight: 600;
+}
+
+/* Animation d'apparition */
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .carte {
+        animation: apparition 0.4s ease;
+    }
+}
+
+/* Adaptation aux téléphones */
+@media (max-width: 768px) {
+
+    .carte-vote {
+        width: 72px;
+        height: 105px;
+        font-size: 23px;
+    }
+
+    .cartes-vote {
+        gap: 12px;
+    }
+
+    .resume {
+        grid-template-columns: 1fr;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions .btn,
+    .actions form {
+        width: 100%;
+    }
+
+    .fonctionnalite h2 {
+        font-size: 19px;
+    }
+
+    th, td {
+        padding: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carte-vote,
+    .carte-vote:hover,
+    .carte-vote:focus-visible,
+    .grille-accueil .carte:hover,
+    .btn:hover {
+        transition: none;
+        transform: none;
+    }
+}
+/* ========================================
+   POKY - Mascotte du Planning Poker
+   ======================================== */
+
+/* Espace réservé à la mascotte */
+.poky-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 15px auto 20px;
+}
+
+/* Corps de Poky */
+.poky {
+    position: relative;
+    width: 88px;
+    height: 100px;
+    background: linear-gradient(145deg, #947bff, #6548db);
+    border-radius: 22px;
+    border: 3px solid #fff;
+    box-shadow:
+            0 10px 24px rgba(108, 92, 231, 0.25),
+            inset 0 -7px 0 rgba(50, 25, 150, 0.12);
+
+    animation: poky-flotte 3s ease-in-out infinite;
+    transition: background 0.3s ease;
+}
+
+/* Petit reflet sur la carte */
+.poky::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 12px;
+    width: 20px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 20px;
+    transform: rotate(-12deg);
+}
+
+/* Petit numéro sur la carte */
+.poky::after {
+    content: "♠";
+    position: absolute;
+    right: 8px;
+    bottom: 3px;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Yeux */
+.poky-yeux {
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.poky-oeil {
+    width: 12px;
+    height: 17px;
+    background: #261b53;
+    border-radius: 50%;
+    position: relative;
+    animation: poky-cligne 4s infinite;
+    transition: all 0.25s ease;
+}
+
+/* Reflet dans les yeux */
+.poky-oeil::after {
+    content: "";
+    position: absolute;
+    width: 4px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    left: 3px;
+}
+
+/* Joues roses */
+.poky-joue {
+    position: absolute;
+    width: 15px;
+    height: 8px;
+    top: 49px;
+    border-radius: 50%;
+    background: #ffaccb;
+    opacity: 0.9;
+}
+
+.joue-gauche {
+    left: 8px;
+}
+
+.joue-droite {
+    right: 8px;
+}
+
+/* Bouche souriante */
+.poky-bouche {
+    position: absolute;
+    top: 52px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 12px;
+    border: 3px solid #261b53;
+    border-top: none;
+    border-radius: 0 0 25px 25px;
+    transition: all 0.25s ease;
+}
+
+/* Petits bras */
+.poky-bras {
+    position: absolute;
+    width: 13px;
+    height: 29px;
+    background: #765be5;
+    border-radius: 15px;
+    top: 48px;
+}
+
+.bras-gauche {
+    left: -12px;
+    transform: rotate(30deg);
+}
+
+.bras-droite {
+    right: -12px;
+    transform: rotate(-30deg);
+}
+
+/* Ombre sous Poky */
+.poky-ombre {
+    width: 65px;
+    height: 9px;
+    background: rgba(108, 92, 231, 0.16);
+    border-radius: 50%;
+    margin-top: 12px;
+    animation: poky-ombre 3s ease-in-out infinite;
+}
+
+/* Bulle de dialogue */
+.poky-message {
+    position: relative;
+    margin-top: 18px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    background: #f0edff;
+    color: #5944c6;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    max-width: 100%;
+}
+
+.poky-message::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 15px;
+    height: 15px;
+    background: inherit;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+/* Animation de flottement */
+@keyframes poky-flotte {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(3deg);
+    }
+}
+
+/* Clignement des yeux */
+@keyframes poky-cligne {
+    0%, 43%, 47%, 100% {
+        transform: scaleY(1);
+    }
+
+    45% {
+        transform: scaleY(0.08);
+    }
+}
+
+/* Animation de l'ombre */
+@keyframes poky-ombre {
+    0%, 100% {
+        transform: scaleX(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scaleX(0.75);
+        opacity: 0.4;
+    }
+}
+
+/* Poky heureux */
+.poky.heureux {
+    animation: poky-saute 0.65s ease;
+}
+
+.poky.heureux .poky-bouche {
+    width: 28px;
+    height: 15px;
+    background: #42226c;
+    border-radius: 0 0 30px 30px;
+}
+
+.poky.heureux .bras-gauche {
+    transform: rotate(135deg);
+    top: 27px;
+}
+
+.poky.heureux .bras-droite {
+    transform: rotate(-135deg);
+    top: 27px;
+}
+
+/* Poky surpris */
+.poky.surpris .poky-oeil {
+    width: 16px;
+    height: 21px;
+}
+
+.poky.surpris .poky-bouche {
+    width: 14px;
+    height: 17px;
+    border: 3px solid #261b53;
+    border-radius: 50%;
+    background: #42226c;
+}
+
+/* Poky réfléchit */
+.poky.reflexion {
+    animation: poky-reflechit 2s ease-in-out infinite;
+}
+
+.poky.reflexion .poky-bouche {
+    height: 3px;
+    width: 17px;
+    border: none;
+    background: #261b53;
+    border-radius: 10px;
+    transform: translateX(-50%) rotate(-12deg);
+}
+
+.poky.reflexion .bras-droite {
+    right: 16px;
+    top: 59px;
+    transform: rotate(55deg);
+}
+
+/* Poky dort */
+.poky.dort {
+    background: linear-gradient(145deg, #9e8edf, #7563bc);
+    animation: poky-dort 3s ease-in-out infinite;
+}
+
+.poky.dort .poky-oeil {
+    height: 7px;
+    width: 15px;
+    background: transparent;
+    border-bottom: 3px solid #261b53;
+    border-radius: 50%;
+    animation: none;
+}
+
+.poky.dort .poky-oeil::after {
+    display: none;
+}
+
+.poky.dort .poky-bouche {
+    width: 12px;
+    height: 10px;
+    border: 2px solid #261b53;
+    border-radius: 50%;
+}
+
+/* Petit symbole de sommeil */
+.poky.dort::after {
+    content: "Z z z";
+    top: -18px;
+    right: -38px;
+    bottom: auto;
+    font-size: 19px;
+    font-weight: bold;
+    color: #6c5ce7;
+    animation: poky-sommeil 2s infinite;
+}
+
+/* Poky fête la victoire */
+.poky.victoire {
+    background: linear-gradient(145deg, #9274ff, #5b38df);
+    animation: poky-victoire 1.2s ease-in-out infinite;
+}
+
+.poky.victoire .poky-bouche {
+    width: 28px;
+    height: 16px;
+    background: #42226c;
+}
+
+.poky.victoire::after {
+    content: "👑";
+    position: absolute;
+    top: -33px;
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translateX(-50%);
+    font-size: 32px;
+}
+
+.poky.victoire .bras-gauche {
+    top: 20px;
+    transform: rotate(135deg);
+}
+
+.poky.victoire .bras-droite {
+    top: 20px;
+    transform: rotate(-135deg);
+}
+
+/* Animations des expressions */
+@keyframes poky-saute {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(8deg);
+    }
+}
+
+@keyframes poky-reflechit {
+    0%, 100% {
+        transform: rotate(-8deg);
+    }
+
+    50% {
+        transform: rotate(4deg);
+    }
+}
+
+@keyframes poky-dort {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(5px) rotate(-12deg);
+    }
+}
+
+@keyframes poky-sommeil {
+    0% {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes poky-victoire {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-14px) rotate(5deg);
+    }
+}
+
+/* Accessibilité */
+@media (prefers-reduced-motion: reduce) {
+    .poky,
+    .poky *,
+    .poky::after,
+    .poky-ombre {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,63 +1,123 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Fin de partie - CAPI</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Bilan - Planning Poker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 
-<h1>Partie terminée !</h1>
+<header class="navbar">
+    <a href="/" class="logo">
+        <div class="logo-cartes" aria-hidden="true"></div>
+        <div>Planning <span>Poker</span></div>
+    </a>
 
-<p>Toutes les fonctionnalités ont été estimées.</p>
+    <a href="/" class="lien-menu">Accueil</a>
+</header>
 
-<!-- Informations sur la partie -->
-<p>
-    Projet :
-    <strong th:text="${backlog.projet}"></strong>
-</p>
+<main class="conteneur">
 
-<p>
-    Règle choisie :
-    <strong th:text="${regle}"></strong>
-</p>
+    <section class="presentation">
 
-<p>
-    Nombre de joueurs :
-    <strong th:text="${joueurs.size()}"></strong>
-</p>
+        <div class="grande-icone">🏆</div>
 
-<h2>Résultats des estimations</h2>
+        <h1>Bravo à toute <span>l'équipe !</span></h1>
 
-<!-- Afficher les difficultés de toutes les fonctionnalités -->
-<table border="1">
+        <p>
+            Toutes les fonctionnalités de votre projet
+            ont été estimées.
+        </p>
 
-    <tr>
-        <th>Identifiant</th>
-        <th>Fonctionnalité</th>
-        <th>Difficulté estimée</th>
-    </tr>
+    </section>
 
-    <tr th:each="fonctionnalite : ${backlog.fonctionnalites}">
-        <td th:text="${fonctionnalite.id}"></td>
-        <td th:text="${fonctionnalite.titre}"></td>
-        <td th:text="${fonctionnalite.difficulte}"></td>
-    </tr>
+    <section class="carte">
 
-</table>
+        <h2 th:text="${backlog.projet}"></h2>
 
-<br>
+        <p>Voici le bilan de votre partie.</p>
 
-<!-- Télécharger les résultats au format JSON -->
-<form action="/export" method="get">
-    <button type="submit">
-        Télécharger les résultats en JSON
-    </button>
-</form>
+        <!-- Résumé de la partie -->
+        <div class="resume">
 
-<br>
+            <div class="resume-item">
+                <strong th:text="${joueurs.size()}"></strong>
+                <span>Joueurs</span>
+            </div>
 
-<!-- Revenir au menu principal -->
-<a href="/">Nouvelle partie</a>
+            <div class="resume-item">
+                <strong th:text="${backlog.fonctionnalites.size()}">
+                </strong>
+                <span>Fonctionnalités estimées</span>
+            </div>
+
+            <div class="resume-item">
+                <strong th:text="${regle}"></strong>
+                <span>Règle utilisée</span>
+            </div>
+
+        </div>
+
+        <div class="progression">
+            <progress value="100" max="100"
+                      aria-label="Partie terminée">
+            </progress>
+        </div>
+
+        <h2>Résultats des estimations</h2>
+
+        <div class="tableau">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Identifiant</th>
+                    <th>Fonctionnalité</th>
+                    <th>Difficulté</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="f : ${backlog.fonctionnalites}">
+
+                    <td>
+                        <span class="badge"
+                              th:text="${f.id}"></span>
+                    </td>
+
+                    <td th:text="${f.titre}"></td>
+
+                    <td>
+                        <span class="valeur-vote"
+                              th:text="${f.difficulte}">
+                        </span>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="actions">
+
+            <form action="/export" method="get">
+                <button type="submit" class="btn">
+                    ↓ Télécharger les résultats JSON
+                </button>
+            </form>
+
+            <a href="/" class="btn btn-secondaire">
+                Nouvelle partie
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
 
 </body>
 </html>

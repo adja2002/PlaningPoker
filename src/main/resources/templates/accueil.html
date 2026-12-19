@@ -1,54 +1,163 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>Planning Poker - CAPI</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Planning Poker - Accueil</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
-<h1>Planning Poker</h1>
+<!-- Barre de navigation -->
+<header class="navbar">
 
-<!-- Afficher un message en cas d'erreur -->
-<p th:if="${erreur}" th:text="${erreur}" style="color: red;"></p>
+    <a href="/" class="logo">
+        <div class="logo-cartes" aria-hidden="true"></div>
+        <div>Planning <span>Poker</span></div>
+    </a>
 
-<!-- Création d'une nouvelle partie -->
-<h2>Nouvelle partie</h2>
+    <a href="/" class="lien-menu">Accueil</a>
 
-<form action="/pseudos" method="post">
+</header>
 
-    <label for="nombreJoueurs">Nombre de joueurs :</label>
+<main class="conteneur">
 
-    <input type="number"
-           id="nombreJoueurs"
-           name="nombreJoueurs"
-           min="1"
-           max="10"
-           required>
+    <!-- Présentation de l'application -->
+    <section class="presentation">
 
-    <button type="submit">Commencer</button>
+        <h1>
+            Estimez ensemble,<br>
+            <span>avancez en équipe.</span>
+        </h1>
 
-</form>
+        <p>
+            Lancez une partie de Planning Poker pour estimer
+            les fonctionnalités de votre projet en équipe.
+        </p>
 
-<hr>
+    </section>
 
-<!-- Reprise d'une partie sauvegardée -->
-<h2>Reprendre une partie</h2>
+    <!-- Message d'erreur -->
+    <div th:if="${erreur}"
+         class="message-erreur"
+         role="alert"
+         th:text="${erreur}">
+    </div>
 
-<p>Choisissez votre fichier de sauvegarde JSON.</p>
+    <div class="grille-accueil">
 
-<form action="/reprise" method="post" enctype="multipart/form-data">
+        <!-- Création d'une nouvelle partie -->
+        <section class="carte">
 
-    <label for="fichier">Fichier de sauvegarde :</label>
+            <div class="icone">
 
-    <input type="file"
-           id="fichier"
-           name="fichier"
-           accept=".json"
-           required>
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     aria-hidden="true">
 
-    <button type="submit">Reprendre la partie</button>
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v8M8 12h8"></path>
 
-</form>
+                </svg>
+
+            </div>
+
+            <h2>Nouvelle partie</h2>
+
+            <p>
+                Réunissez votre équipe et commencez
+                une nouvelle session d'estimation.
+            </p>
+
+            <form action="/pseudos" method="post">
+
+                <label for="nombreJoueurs">
+                    Nombre de joueurs
+                </label>
+
+                <input type="number"
+                       id="nombreJoueurs"
+                       name="nombreJoueurs"
+                       min="1"
+                       max="10"
+                       value="3"
+                       required>
+
+                <button type="submit" class="btn">
+                    Commencer la partie →
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Reprise d'une partie sauvegardée -->
+        <section class="carte">
+
+            <div class="icone icone-verte">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 16V4"></path>
+                    <path d="M7 9l5-5 5 5"></path>
+                    <path d="M4 16v4h16v-4"></path>
+
+                </svg>
+
+            </div>
+
+            <h2>Reprendre une partie</h2>
+
+            <p>
+                Importez votre sauvegarde JSON et reprenez
+                votre partie là où vous l'avez laissée.
+            </p>
+
+            <form action="/reprise"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <label for="fichier">
+                    Fichier de sauvegarde
+                </label>
+
+                <input type="file"
+                       id="fichier"
+                       name="fichier"
+                       accept=".json"
+                       required>
+
+                <button type="submit"
+                        class="btn btn-secondaire">
+                    Reprendre la partie →
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    Planning Poker · Projet CAPI · Université Lumière Lyon 2
+</footer>
 
 </body>
 </html>
