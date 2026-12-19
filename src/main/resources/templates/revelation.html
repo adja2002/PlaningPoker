@@ -5,8 +5,15 @@
     <title>CAPI</title>
 </head>
 <body>
+
 <h1>Révélation des votes</h1>
+
 <p>Fonctionnalité : <strong th:text="${fonctionnalite.titre}"></strong></p>
+
+<!-- Afficher le numéro du tour et la règle choisie -->
+<p>Tour : <strong th:text="${numeroTour}"></strong></p>
+<p>Règle choisie : <strong th:text="${regle}"></strong></p>
+
 <table border="1">
     <tr><th>Joueur</th><th>Carte</th></tr>
     <tr th:each="carte, etat : ${votes}">
@@ -14,8 +21,27 @@
         <td th:text="${carte}"></td>
     </tr>
 </table>
-<form action="/nouveau-tour" method="post">
-    <button type="submit">Nouveau tour</button>
-</form>
+
+<!-- Si l'estimation est validée -->
+<div th:if="${resultat.valide()}">
+    <h3 style="color: green;">Estimation validée !</h3>
+
+    <p>
+        Difficulté estimée :
+        <strong th:text="${resultat.valeur()}"></strong>
+    </p>
+</div>
+
+<!-- Si l'estimation n'est pas validée -->
+<div th:unless="${resultat.valide()}">
+    <h3 style="color: red;">Estimation non validée</h3>
+
+    <p>Discutez entre vous avant de recommencer le vote.</p>
+
+    <form action="/nouveau-tour" method="post">
+        <button type="submit">Nouveau tour</button>
+    </form>
+</div>
+
 </body>
 </html>
