@@ -7,7 +7,7 @@
     "fonctionnalites" : [ {
       "id" : "F1",
       "titre" : "Rechercher un livre par titre",
-      "difficulte" : "13"
+      "difficulte" : "40"
     }, {
       "id" : "F2",
       "titre" : "Emprunter un livre disponible",

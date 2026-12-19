@@ -59,53 +59,67 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 ### 2026-12-19 : ajout des commentaires JavaDoc
 
 - **Demande (résumé fidèle)** : ajouter des commentaires JavaDoc simples en français pour expliquer les classes, les méthodes, les paramètres et les valeurs retournées.
-- **Résultat** : commentaires ajoutés aux neuf classes Java.
+- **Résultat** : commentaires ajoutés aux neuf classes Java existantes.
 - **Ce que nous avons vérifié** : `.\mvnw.cmd clean test` (19 tests réussis) et `.\mvnw.cmd javadoc:javadoc` (BUILD SUCCESS avec 13 avertissements).
-- **Ce que nous avons changé ou rejeté, et pourquoi** : [à compléter selon les corrections réellement apportées aux propositions].
+- **Ce que nous avons changé ou rejeté, et pourquoi** : demande de commentaires avec un vocabulaire simple. Certains commentaires de méthodes ont ensuite été complétés avec une description avant le `@return`.
 
 ### 2026-12-19 : génération automatique de la JavaDoc avec GitHub Actions (configuration)
 
 - **Demande (résumé fidèle)** : ajouter la génération automatique de la JavaDoc dans la CI et permettre son téléchargement depuis GitHub Actions.
 - **Résultat** : modifié.
-- **Ce que nous avons vérifié** : lecture des modifications du workflow avec `git diff`. La génération sur GitHub Actions reste à vérifier.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : première proposition modifiée pour conserver les anciens commentaires et les étapes existantes du workflow. Seules les étapes de génération et de publication de la JavaDoc ont été ajoutées.
+- **Ce que nous avons vérifié** : lecture des modifications du workflow avec `git diff` et génération de la documentation en local.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : la première proposition modifiait les anciens commentaires du workflow. Nous avons demandé de les conserver et d'ajouter uniquement les étapes de génération et de publication de la JavaDoc.
 
 ### 2026-12-19 : intégration du moteur de règles (US-03, US-04, US-05)
 
 - **Demande (résumé fidèle)** : intégrer le moteur de règles au contrôleur, permettre le choix de la règle stricte ou médiane et afficher le résultat des votes.
-- **Résultat** : intégration du moteur de règles dans l'application.
+- **Résultat** : fonctionnalité intégrée.
 - **Ce que nous avons vérifié** : essai manuel dans le navigateur avec trois joueurs en mode strict. Au deuxième tour, les trois joueurs ont choisi la carte 2 et l'estimation a été validée à 2.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : [à compléter selon les modifications réellement apportées aux propositions].
-
-## Bilan (à compléter en séance 4, 3 lignes)
-
-- Nombre d'entrées et de propositions rejetées ou corrigées :
-- Tâches où l'IA a fait gagner du temps :
-- Tâches où l'IA a fait perdre du temps :
+- **Ce que nous avons changé ou rejeté, et pourquoi** : le moteur de règles existant a été conservé. La règle choisie et le numéro du tour sont mémorisés dans la partie pour appliquer l'unanimité au premier tour.
 
 ### 2026-12-19 : progression du backlog et gestion de la fin de partie (US-06)
 
-- **Demande (résumé fidèle)** :
-- **Résultat** :
-- **Ce que nous avons vérifié** :
-- **Ce que nous avons changé ou rejeté, et pourquoi** :
+- **Demande (résumé fidèle)** : permettre le passage à la fonctionnalité suivante après validation et afficher les estimations à la fin de la partie.
+- **Résultat** : fonctionnalité intégrée.
+- **Ce que nous avons vérifié** : exécution de `.\mvnw.cmd clean test` avec 19 tests réussis et passage à la deuxième fonctionnalité après validation de la première.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : remplacement de l'utilisation systématique de la première fonctionnalité par un index pour parcourir le backlog. Le numéro du tour revient à 1 pour chaque nouvelle fonctionnalité.
 
 ### 2026-12-19 : export des estimations au format JSON (US-06)
 
-- **Demande (résumé fidèle)** :
-- **Résultat** :
-- **Ce que nous avons vérifié** :
-- **Ce que nous avons changé ou rejeté, et pourquoi** :
+- **Demande (résumé fidèle)** : générer un fichier JSON contenant les fonctionnalités, leurs difficultés estimées et la règle choisie à la fin de la partie.
+- **Résultat** : fonctionnalité intégrée.
+- **Ce que nous avons vérifié** : exécution des tests existants, téléchargement du fichier JSON et ajout d'un exemple dans `exemples/export-final.json`.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : utilisation d'un contrôleur séparé pour le téléchargement afin de ne pas surcharger le contrôleur principal. La génération du JSON est réalisée dans la partie métier.
+
 ### 2026-12-19 : sauvegarde de la partie avec la carte café (US-08)
 
 - **Demande (résumé fidèle)** : détecter lorsque tous les joueurs choisissent la carte café et permettre la sauvegarde de la partie au format JSON.
 - **Résultat** : fonctionnalité intégrée.
-- **Ce que nous avons vérifié** : les 19 tests existants sont passés. Essai manuel avec deux joueurs, téléchargement du fichier JSON et vérification de la conservation des joueurs, de la règle et de la première estimation.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : [indiquer les modifications réellement apportées ou préciser si aucune proposition n'a été rejetée].
+- **Ce que nous avons vérifié** : les 19 tests existants sont passés. Essai manuel avec deux joueurs et vérification du fichier de sauvegarde. La première fonctionnalité avait une difficulté de 13 et la partie était interrompue sur la deuxième fonctionnalité.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : ajout d'une vérification de l'unanimité café pour distinguer une pause d'un simple désaccord entre les joueurs. Les votes café ne sont pas conservés dans la sauvegarde pour éviter de redéclencher la pause à la reprise.
 
 ### 2026-12-19 : reprise d'une partie sauvegardée (US-09)
 
 - **Demande (résumé fidèle)** : permettre aux joueurs de reprendre une partie à partir d'un fichier de sauvegarde JSON depuis le menu principal.
 - **Résultat** : fonctionnalité intégrée.
-- **Ce que nous avons vérifié** : chargement du fichier de sauvegarde et reprise de la partie avec les informations précédemment enregistrées.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : [préciser les éventuelles modifications apportées ou indiquer qu'aucune proposition n'a été rejetée].
+- **Ce que nous avons vérifié** : chargement du fichier de sauvegarde depuis le menu principal et reprise de la partie.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : distinction entre le chargement d'un backlog et celui d'une sauvegarde, car les deux fichiers JSON ont des structures différentes. Les informations de la partie sont restaurées et les anciens votes sont supprimés pour recommencer le vote.
+
+### 2026-12-19 : historique des tours de vote (US-10)
+
+- **Demande (résumé fidèle)** : conserver les informations des anciens tours de vote pour suivre l'évolution des estimations d'une fonctionnalité.
+- **Résultat** : création de la structure `HistoriqueTour`.
+- **Ce que nous avons vérifié** : la structure proposée contient le numéro du tour, les votes, la fonctionnalité concernée, la valeur retenue et l'indication de la pause café. L'affichage complet de l'historique reste à vérifier.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : utilisation de `List.copyOf()` pour conserver une copie des votes et éviter que les anciens résultats soient modifiés.
+
+### 2026-12-19 : amélioration de l'interface graphique
+
+- **Demande (résumé fidèle)** : améliorer le design des pages avec du HTML et du CSS, ajouter des cartes de vote interactives, une barre de progression et une mascotte animée en JavaScript.
+- **Résultat** : partiellement fonctionnel.
+- **Ce que nous avons vérifié** : affichage de la page d'accueil, des formulaires et des cartes de vote dans le navigateur.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : correction de l'emplacement des dossiers CSS et JavaScript. Le changement d'expression de la mascotte au survol des cartes reste à corriger.
+
+## Bilan (à compléter en séance 4, 3 lignes)
+- Nombre d'entrées : 15, dont 7 indiquées comme modifiées.
+- Tâches où l'IA a fait gagner du temps : développement des fonctionnalités Java, gestion des fichiers JSON, configuration de la CI et création des interfaces.
+- Tâches où l'IA a fait perdre du temps : correction des erreurs d'intégration, problèmes liés aux chemins des fichiers CSS et JavaScript et fonctionnement de la mascotte.
