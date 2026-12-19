@@ -15,48 +15,80 @@
 <p>Règle choisie : <strong th:text="${regle}"></strong></p>
 
 <table border="1">
-    <tr><th>Joueur</th><th>Carte</th></tr>
+    <tr>
+        <th>Joueur</th>
+        <th>Carte</th>
+    </tr>
+
     <tr th:each="carte, etat : ${votes}">
         <td th:text="${joueurs[etat.index].pseudo}"></td>
         <td th:text="${carte}"></td>
     </tr>
 </table>
 
-<!-- Si l'estimation est validée -->
-<div th:if="${resultat.valide()}">
+<!-- Si tous les joueurs choisissent la carte café -->
+<div th:if="${pauseCafe}">
 
-    <h3 style="color: green;">Estimation validée !</h3>
+    <h2>☕ Pause café</h2>
+
+    <p>Tous les joueurs ont choisi la carte café.</p>
 
     <p>
-        Difficulté estimée :
-        <strong th:text="${resultat.valeur()}"></strong>
+        Téléchargez votre sauvegarde pour pouvoir
+        reprendre la partie plus tard.
     </p>
 
-    <!-- Passer à la fonctionnalité suivante ou terminer la partie -->
-    <form action="/fonctionnalite-suivante" method="post">
-
-        <button type="submit" th:unless="${derniereFonctionnalite}">
-            Fonctionnalité suivante
+    <form action="/sauvegarde" method="get">
+        <button type="submit">
+            Télécharger la sauvegarde JSON
         </button>
-
-        <button type="submit" th:if="${derniereFonctionnalite}">
-            Terminer la partie
-        </button>
-
     </form>
+
+    <br>
+
+    <a href="/">Retour au menu principal</a>
 
 </div>
 
-<!-- Si l'estimation n'est pas validée -->
-<div th:unless="${resultat.valide()}">
+<!-- Si les joueurs ne sont pas en pause café -->
+<div th:unless="${pauseCafe}">
 
-    <h3 style="color: red;">Estimation non validée</h3>
+    <!-- Si l'estimation est validée -->
+    <div th:if="${resultat.valide()}">
 
-    <p>Discutez entre vous avant de recommencer le vote.</p>
+        <h3 style="color: green;">Estimation validée !</h3>
 
-    <form action="/nouveau-tour" method="post">
-        <button type="submit">Nouveau tour</button>
-    </form>
+        <p>
+            Difficulté estimée :
+            <strong th:text="${resultat.valeur()}"></strong>
+        </p>
+
+        <form action="/fonctionnalite-suivante" method="post">
+
+            <button type="submit" th:unless="${derniereFonctionnalite}">
+                Fonctionnalité suivante
+            </button>
+
+            <button type="submit" th:if="${derniereFonctionnalite}">
+                Terminer la partie
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Si l'estimation n'est pas validée -->
+    <div th:unless="${resultat.valide()}">
+
+        <h3 style="color: red;">Estimation non validée</h3>
+
+        <p>Discutez entre vous avant de recommencer le vote.</p>
+
+        <form action="/nouveau-tour" method="post">
+            <button type="submit">Nouveau tour</button>
+        </form>
+
+    </div>
 
 </div>
 
