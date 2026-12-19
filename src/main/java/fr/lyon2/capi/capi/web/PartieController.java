@@ -207,7 +207,8 @@ public class PartieController {
     }
 
     /**
-     * Affiche les votes et vérifie si l'estimation est validée.
+     * Affiche les votes et vérifie si l'estimation est validée
+     * ou si les joueurs souhaitent faire une pause café.
      *
      * @param session contient les informations de la partie
      * @param model les données envoyées à la page HTML
@@ -235,6 +236,25 @@ public class PartieController {
         // Récupérer les votes des joueurs
         List<String> votes = tour.reveler();
 
+        model.addAttribute("joueurs", partie.getJoueurs());
+        model.addAttribute("votes", votes);
+
+        model.addAttribute("fonctionnalite",
+                partie.fonctionnaliteActuelle(backlog));
+
+        model.addAttribute("regle", partie.getRegle());
+        model.addAttribute("numeroTour", partie.getNumeroTour());
+
+        // Vérifier si tous les joueurs ont choisi la carte café
+        boolean pauseCafe = tour.tousCafe();
+
+        model.addAttribute("pauseCafe", pauseCafe);
+
+        // En cas de pause café, ne pas calculer l'estimation
+        if (pauseCafe) {
+            return "revelation";
+        }
+
         // Vérifier les votes avec le moteur de règles
         MoteurRegles.Resultat resultat = MoteurRegles.evaluer(
                 votes,
@@ -242,15 +262,7 @@ public class PartieController {
                 partie.getNumeroTour()
         );
 
-        model.addAttribute("joueurs", partie.getJoueurs());
-        model.addAttribute("votes", votes);
-
-        model.addAttribute("fonctionnalite",
-                partie.fonctionnaliteActuelle(backlog));
-
         model.addAttribute("resultat", resultat);
-        model.addAttribute("regle", partie.getRegle());
-        model.addAttribute("numeroTour", partie.getNumeroTour());
 
         // Vérifier si on est sur la dernière fonctionnalité
         boolean derniereFonctionnalite =
@@ -286,6 +298,11 @@ public class PartieController {
 
         if (tour == null || !tour.estTermine()) {
             return "redirect:/vote";
+        }
+
+        // Empêcher un nouveau tour pendant la pause café
+        if (tour.tousCafe()) {
+            return "redirect:/revelation";
         }
 
         // Vérifier si l'estimation est déjà validée
@@ -326,14 +343,17 @@ public class PartieController {
             return "redirect:/";
         }
 
-        // Vérifier si la partie est déjà terminée
         if (partie.estTerminee(backlog)) {
             return "redirect:/fin";
         }
 
-        // Vérifier si tous les joueurs ont voté
         if (tour == null || !tour.estTermine()) {
             return "redirect:/vote";
+        }
+
+        // Ne pas avancer pendant la pause café
+        if (tour.tousCafe()) {
+            return "redirect:/revelation";
         }
 
         // Récupérer le résultat du vote
@@ -354,7 +374,6 @@ public class PartieController {
         // Supprimer les votes de la fonctionnalité précédente
         session.removeAttribute("tour");
 
-        // Si toutes les fonctionnalités sont estimées
         if (partie.estTerminee(backlog)) {
             return "redirect:/fin";
         }
