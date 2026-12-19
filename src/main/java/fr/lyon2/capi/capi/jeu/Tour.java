@@ -52,9 +52,11 @@ public class Tour {
         if (estTermine()) {
             throw new IllegalStateException("Tous les joueurs ont déjà voté");
         }
+
         if (!CARTES.contains(carte)) {
             throw new IllegalArgumentException("Carte inconnue : " + carte);
         }
+
         votes.add(carte);
     }
 
@@ -65,6 +67,28 @@ public class Tour {
      */
     public boolean estTermine() {
         return votes.size() == joueurs.size();
+    }
+
+    /**
+     * Vérifie si tous les joueurs ont choisi la carte café.
+     *
+     * @return true si tous les joueurs ont voté café, false sinon
+     */
+    public boolean tousCafe() {
+
+        // Vérifier que tous les joueurs ont voté
+        if (!estTermine() || votes.isEmpty()) {
+            return false;
+        }
+
+        // Vérifier chaque carte choisie
+        for (String vote : votes) {
+            if (!vote.equals("café")) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -79,6 +103,7 @@ public class Tour {
                     "Les votes ne sont révélés que lorsque tous les joueurs ont voté"
             );
         }
+
         return Collections.unmodifiableList(votes);
     }
 }
