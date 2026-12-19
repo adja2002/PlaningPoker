@@ -8,6 +8,14 @@
 
 <h1>Au tour de <span th:text="${joueur.pseudo}"></span></h1>
 
+<!-- Afficher la progression dans le backlog -->
+<p>
+    Fonctionnalité
+    <strong th:text="${numeroFonctionnalite}"></strong>
+    sur
+    <strong th:text="${totalFonctionnalites}"></strong>
+</p>
+
 <p>Fonctionnalité : <strong th:text="${fonctionnalite.titre}"></strong></p>
 
 <!-- Afficher le numéro du tour -->
