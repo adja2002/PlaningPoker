@@ -82,3 +82,17 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
 - Nombre d'entrées et de propositions rejetées ou corrigées :
 - Tâches où l'IA a fait gagner du temps :
 - Tâches où l'IA a fait perdre du temps :
+
+### 2026-12-19 : progression du backlog et gestion de la fin de partie (US-06)
+
+- **Demande (résumé fidèle)** :
+- **Résultat** :
+- **Ce que nous avons vérifié** :
+- **Ce que nous avons changé ou rejeté, et pourquoi** :
+
+### 2026-12-19 : export des estimations au format JSON (US-06)
+
+- **Demande (résumé fidèle)** :
+- **Résultat** :
+- **Ce que nous avons vérifié** :
+- **Ce que nous avons changé ou rejeté, et pourquoi** :
