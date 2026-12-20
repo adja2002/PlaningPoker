@@ -431,12 +431,14 @@ Selon le dossier créé par Maven, ouvrir l'un des fichiers suivants.
 
 ## Choix et limites
 
-[À rédiger personnellement par le binôme en 5 à 10 lignes.]
+## Choix et limites
+
+Pour ce projet, nous avons choisi de développer une application web de Planning Poker afin de faciliter l’estimation des User Stories lors des réunions agiles. L’utilisation de Java et Spring Boot nous a permis de structurer l’application et de séparer la logique métier de la partie web. Nous avons également retenu le format JSON pour la gestion et l’export des données, ce qui facilite leur réutilisation. Les règles d’estimation, notamment le calcul de la médiane et la gestion des estimations, ont été testées avec des tests unitaires. Cependant, l’application reste limitée à une utilisation simple et ne propose pas encore toutes les fonctionnalités d’un outil collaboratif complet. Certaines évolutions, comme l’amélioration de l’historique des sessions et l’automatisation de tests de bout en bout, pourraient être ajoutées par la suite. Ce projet nous a permis de mettre en pratique les principes de développement, de tests et de travail en équipe.
 
 ## Auteurs
 
 - Adja Fatoumata Ndao
-- Moussa Diallo
+- Thierno Moussa Diallo
 
 Master 1 Informatique  
 Université Lumière Lyon 2  
