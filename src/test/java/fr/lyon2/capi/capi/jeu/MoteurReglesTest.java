@@ -19,7 +19,7 @@ public class MoteurReglesTest {
     }
 
     @Test
-    void test_CA_03_1_stricte_desaccord() {
+    void test_CA_04_4_stricte_desaccord() {
         var res = MoteurRegles.evaluer(
                 List.of("5", "5", "8"),
                 MoteurRegles.Regle.STRICTE, 1);

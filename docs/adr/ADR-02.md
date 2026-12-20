@@ -2,7 +2,7 @@
 
 - **Date** : 20/12/2026
 - **Statut** : Acceptée
-- **Auteurs** : Adja Fatoumata Ndao et Moussa Diallo
+- **Auteurs** : Adja Fatoumata Ndao et Thierno Moussa Diallo
 - **Liens** : US-03, US-04, US-05, US-08, CA-03.1, CA-04.1, CA-05.2, [Table de décision R2](../../rendus/R2.md), [PR #9](https://github.com/adja2002/PlaningPoker/pull/9), [PR #10](https://github.com/adja2002/PlaningPoker/pull/10)
 
 ## Contexte

@@ -1,7 +1,7 @@
 # Rétrospectives du projet CAPI – Planning Poker
 
 - **Binôme** : B3-6
-- **Membres** : Adja Fatoumata Ndao et Moussa Diallo
+- **Membres** : Adja Fatoumata Ndao et Thierno Moussa Diallo
 - **Formation** : Master 1 Informatique – Université Lumière Lyon 2
 
 ## Partie A – Rétrospective de la séance 3
@@ -133,9 +133,9 @@ Les estimations initiales sont disponibles dans notre [rendu R1](../rendus/R1.md
 
 | User story | Estimation initiale | Temps réel | Difficultés rencontrées |
 |---|---|---|---|
-| US-01 – Saisie des joueurs | 3 points | À compléter | Erreur 500 et gestion des branches Git |
-| US-07 – Chargement du backlog JSON | 8 points | À compléter | Lecture du JSON et gestion des fichiers invalides |
-| US-02 – Vote caché | 8 points | À compléter | Gestion des votes, erreur 404 et mauvais emplacement des fichiers |
+| US-01 – Saisie des joueurs | 3 points | environ 2h | Erreur 500 et gestion des branches Git |
+| US-07 – Chargement du backlog JSON | 8 points | environ 1h | Lecture du JSON et gestion des fichiers invalides |
+| US-02 – Vote caché | 8 points | environ 3h | Gestion des votes, erreur 404 et mauvais emplacement des fichiers |
 
 Au début, nous avons surtout pris en compte la difficulté du code
 dans nos estimations. Nous n'avions pas suffisamment pensé au temps
