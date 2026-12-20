@@ -1,125 +1,144 @@
-# AI_LOG.md : journal d'usage de l'IA
+# AI_LOG.md — Journal d'utilisation de l'IA
 
-> À placer à la racine du dépôt. À remplir **au fil de l'eau**, pas en fin de projet. Une entrée par tâche (pas par message), en 5 lignes.
-> Rappel : l'IA est autorisée pour le **code de production** et la **configuration d'outils** uniquement. Qui a fait la demande, les fichiers touchés et les commits se retrouvent dans l'historique Git : ne les recopiez pas.
+## Outils utilisés
 
-## Outils utilisés (à remplir une fois)
-
-| Outil | Modèle (si connu) | Mode (autocomplétion, chat, agent) |
+| Outil | Modèle | Mode |
 |---|---|---|
 | Claude (claude.ai) | Claude Opus 5.5 | Chat |
 | ChatGPT (OpenAI) | Non précisé | Chat |
 
-Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non
+Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : non.
 
 ## Entrées
 
-### 2026-11-05 : configuration du projet Spring Boot, hello world et premier test (configuration)
+### Premières séances — Choix du langage
 
-- **Demande (résumé fidèle)** : comment configurer le projet sur Spring Initializr (dépendances), écrire un hello world et un test JUnit 5, et les lancer avec Maven.
+- **Demande** : obtenir un avis supplémentaire pour comparer Python et Java.
+- **Résultat** : choix de Java avec Spring Boot.
+- **Ce que nous avons vérifié** : comparaison des possibilités offertes par les deux langages pour développer notre application.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : après discussion, nous avons retenu Java pour les tests unitaires et la possibilité de créer facilement le projet avec Spring Initializr. Nous n'avons pas conservé le détail de la recommandation de l'IA.
+
+### 2026-11-05 — Configuration du projet Spring Boot
+
+- **Demande** : configurer le projet avec Spring Initializr, créer un Hello World et un premier test JUnit.
 - **Résultat** : modifié.
-- **Ce que nous avons vérifié** : `./mvnw test` (2 tests passés, BUILD SUCCESS) et `./mvnw spring-boot:run` (« Hello world » affiché).
-- **Ce que nous avons changé ou rejeté, et pourquoi** : dépendances limitées à Spring Web et Thymeleaf (JPA et Security écartées : inutiles et bloquantes) ; hello world placé dans une méthode `message()` pour pouvoir la tester ; Java 21 retenu pour être compatible avec les deux machines.
+- **Ce que nous avons vérifié** : `./mvnw test` avec 2 tests réussis et lancement de l'application avec `./mvnw spring-boot:run`.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : nous avons conservé Spring Web et Thymeleaf et écarté JPA et Security qui étaient inutiles pour notre projet. Nous avons également choisi Java 21.
 
-### 2026-11-08 : saisie du nombre de joueurs et des pseudos (US-01)
+### 2026-11-08 — Saisie des joueurs (US-01)
 
-- **Demande (résumé fidèle)** : code Spring Boot pour saisir le nombre de joueurs et leurs pseudos, en séparant la logique (package `jeu`) de l'interface (package `web`), avec un test JUnit.
+- **Demande** : permettre la saisie du nombre de joueurs et de leurs pseudos avec Spring Boot, en séparant la logique du jeu et l'interface, avec un test JUnit.
 - **Résultat** : modifié.
-- **Ce que nous avons vérifié** : `./mvnw test` (tests passés) et essai manuel dans le navigateur avec 3 joueurs.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : `record` remplacé par une classe avec `getPseudo()` (lisibilité et compatibilité Thymeleaf) ; nom des paramètres ajouté dans `@RequestParam` et pages déplacées dans `templates/` (corrections d'une erreur 500).
+- **Ce que nous avons vérifié** : exécution des tests et essai manuel avec trois joueurs dans le navigateur.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : modification de la représentation des joueurs, ajout des noms des paramètres dans `@RequestParam` et déplacement des pages HTML dans `templates/` pour corriger une erreur 500.
 
-### 2026-11-08 : chargement du backlog JSON et affichage de la première fonctionnalité (US-07)
+### 2026-11-08 — Chargement du backlog JSON (US-07)
 
-- **Demande (résumé fidèle)** : code pour lire un backlog JSON (Jackson), le valider, et afficher la première fonctionnalité, avec la logique dans le package `jeu` et des tests JUnit.
+- **Demande** : lire un fichier JSON avec Jackson, vérifier son contenu et afficher la première fonctionnalité, avec des tests JUnit.
 - **Résultat** : modifié.
-- **Ce que nous avons vérifié** : `./mvnw test` (tous les tests passés, dont JSON invalide et backlog vide) ; essai manuel avec `exemples/backlog.json` et avec un fichier vide (message d'erreur, pas de plantage).
-- **Ce que nous avons changé ou rejeté, et pourquoi** : méthode de chargement déplacée de `CapiApplication` vers `PartieController` (mauvais fichier, erreurs de compilation).
+- **Ce que nous avons vérifié** : exécution des tests avec un fichier valide, un JSON invalide et un backlog vide. Essai manuel avec `exemples/backlog.json`.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : déplacement de la méthode de chargement de `CapiApplication` vers `PartieController` pour corriger les erreurs de compilation et mieux organiser le code.
 
-### 2026-11-21 : workflow d'intégration continue GitHub Actions (configuration)
+### 2026-11-21 — Configuration de GitHub Actions
 
-- **Demande (résumé fidèle)** : fichier GitHub Actions pour Java 21 et Maven, déclenché sur push et pull request vers main, qui lance `./mvnw test`.
+- **Demande** : configurer un workflow GitHub Actions pour Java 21 et Maven afin de lancer automatiquement les tests.
 - **Résultat** : modifié.
-- **Ce que nous avons vérifié** : exécution de la CI sur la pull request, lecture de chaque ligne.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : commentaires du YAML écrits par nous ; ajout de `chmod +x mvnw`, nécessaire pour lancer Maven sous Linux.
+- **Ce que nous avons vérifié** : lecture du workflow et exécution de la CI sur une pull request.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : adaptation des commentaires et ajout initial de `chmod +x mvnw` pour permettre l'exécution du Maven Wrapper sous Linux. Le workflow a ensuite été adapté pour utiliser Maven directement.
 
-### 2026-11-21 : vote caché puis révélation (US-02)
+### 2026-11-21 — Vote caché et révélation (US-02)
 
-- **Demande (résumé fidèle)** : code pour que chaque joueur vote à tour de rôle sur le même écran, sans voir les votes des autres, puis révélation ; logique dans la classe `Tour` (package `jeu`) et tests JUnit.
+- **Demande** : permettre aux joueurs de voter chacun leur tour sur le même appareil sans voir les votes précédents, puis révéler les cartes, avec des tests JUnit.
 - **Résultat** : modifié.
-- **Ce que nous avons vérifié** : `./mvnw test` (11 tests passés) et essai manuel avec 2 joueurs (votes cachés, révélation, nouveau tour).
-- **Ce que nous avons changé ou rejeté, et pourquoi** : `getPseudo()` remplacé par `pseudo()` (Joueur est un record) ; code collé par erreur dans de mauvais fichiers, corrigé ; 404 sur `/vote` corrigée en mettant à jour `PartieController`.
+- **Ce que nous avons vérifié** : 11 tests réussis et essai manuel avec deux joueurs.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : remplacement de `getPseudo()` par `pseudo()` car Joueur est un record. Correction du mauvais emplacement de certains fichiers et d'une erreur 404 sur `/vote`.
 
-### 2026-11-22 : implémentation du moteur de règles (US-03, US-04, US-05)
+### 2026-11-22 — Moteur de règles (US-03, US-04, US-05)
 
-- **Demande (résumé fidèle)** : aide à l'implémentation en Java du moteur de règles du Planning Poker, avec unanimité au premier tour, règle stricte et médiane à partir du deuxième tour.
+- **Demande** : implémenter les règles de validation avec l'unanimité au premier tour, la règle stricte et la médiane.
 - **Résultat** : modifié.
-- **Ce que nous avons vérifié** : `./mvnw test` (19 tests réussis, BUILD SUCCESS) et exécution de la CI GitHub Actions.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : utilisation d'une liste triée pour calculer la médiane ; choix de la valeur centrale supérieure en cas de nombre pair de votes ; prise en compte de la carte `1/2`. La sauvegarde avec la carte café reste à implémenter.
+- **Ce que nous avons vérifié** : 19 tests réussis avec Maven et exécution de la CI.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : utilisation d'une liste triée pour calculer la médiane, choix de la valeur centrale supérieure en cas de nombre pair de votes et prise en compte de la carte `1/2`.
 
-### 2026-12-19 : ajout des commentaires JavaDoc
+### 2026-12-19 — Ajout de la JavaDoc
 
-- **Demande (résumé fidèle)** : ajouter des commentaires JavaDoc simples en français pour expliquer les classes, les méthodes, les paramètres et les valeurs retournées.
-- **Résultat** : commentaires ajoutés aux neuf classes Java existantes.
-- **Ce que nous avons vérifié** : `.\mvnw.cmd clean test` (19 tests réussis) et `.\mvnw.cmd javadoc:javadoc` (BUILD SUCCESS avec 13 avertissements).
-- **Ce que nous avons changé ou rejeté, et pourquoi** : demande de commentaires avec un vocabulaire simple. Certains commentaires de méthodes ont ensuite été complétés avec une description avant le `@return`.
+- **Demande** : ajouter des commentaires simples en français pour expliquer les classes, les méthodes, les paramètres et les valeurs retournées.
+- **Résultat** : commentaires ajoutés aux neuf classes Java existantes à cette étape.
+- **Ce que nous avons vérifié** : 19 tests réussis et génération locale de la JavaDoc avec `.\mvnw.cmd javadoc:javadoc`, avec 13 avertissements.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : nous avons demandé des explications plus simples et complété certaines descriptions de méthodes.
 
-### 2026-12-19 : génération automatique de la JavaDoc avec GitHub Actions (configuration)
+### 2026-12-19 — Génération automatique de la JavaDoc
 
-- **Demande (résumé fidèle)** : ajouter la génération automatique de la JavaDoc dans la CI et permettre son téléchargement depuis GitHub Actions.
+- **Demande** : automatiser la génération de la JavaDoc et permettre son téléchargement depuis GitHub Actions.
 - **Résultat** : modifié.
-- **Ce que nous avons vérifié** : lecture des modifications du workflow avec `git diff` et génération de la documentation en local.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : la première proposition modifiait les anciens commentaires du workflow. Nous avons demandé de les conserver et d'ajouter uniquement les étapes de génération et de publication de la JavaDoc.
+- **Ce que nous avons vérifié** : lecture des modifications avec `git diff` et génération de la documentation en local.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : la première proposition modifiait les anciens commentaires du workflow. Nous avons demandé de les conserver et d'ajouter uniquement les étapes nécessaires à la génération et à la publication de la JavaDoc.
 
-### 2026-12-19 : intégration du moteur de règles (US-03, US-04, US-05)
+### 2026-12-19 — Intégration du moteur de règles (US-03, US-04, US-05)
 
-- **Demande (résumé fidèle)** : intégrer le moteur de règles au contrôleur, permettre le choix de la règle stricte ou médiane et afficher le résultat des votes.
+- **Demande** : intégrer le moteur de règles au contrôleur et permettre le choix entre la règle stricte et la médiane.
 - **Résultat** : fonctionnalité intégrée.
-- **Ce que nous avons vérifié** : essai manuel dans le navigateur avec trois joueurs en mode strict. Au deuxième tour, les trois joueurs ont choisi la carte 2 et l'estimation a été validée à 2.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : le moteur de règles existant a été conservé. La règle choisie et le numéro du tour sont mémorisés dans la partie pour appliquer l'unanimité au premier tour.
+- **Ce que nous avons vérifié** : essai manuel avec trois joueurs en mode strict. Au deuxième tour, les trois joueurs ont choisi la carte 2 et l'estimation a été validée à 2.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : conservation du moteur de règles existant et mémorisation de la règle et du numéro du tour dans la partie.
 
-### 2026-12-19 : progression du backlog et gestion de la fin de partie (US-06)
+### 2026-12-19 — Progression du backlog (US-06)
 
-- **Demande (résumé fidèle)** : permettre le passage à la fonctionnalité suivante après validation et afficher les estimations à la fin de la partie.
+- **Demande** : permettre le passage à la fonctionnalité suivante et afficher un bilan à la fin de la partie.
 - **Résultat** : fonctionnalité intégrée.
-- **Ce que nous avons vérifié** : exécution de `.\mvnw.cmd clean test` avec 19 tests réussis et passage à la deuxième fonctionnalité après validation de la première.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : remplacement de l'utilisation systématique de la première fonctionnalité par un index pour parcourir le backlog. Le numéro du tour revient à 1 pour chaque nouvelle fonctionnalité.
+- **Ce que nous avons vérifié** : 19 tests réussis et passage à la deuxième fonctionnalité après validation de la première.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : remplacement de l'utilisation systématique de la première fonctionnalité par un index permettant de parcourir le backlog. Le numéro du tour revient à 1 pour chaque nouvelle fonctionnalité.
 
-### 2026-12-19 : export des estimations au format JSON (US-06)
+### 2026-12-19 — Export des estimations (US-06)
 
-- **Demande (résumé fidèle)** : générer un fichier JSON contenant les fonctionnalités, leurs difficultés estimées et la règle choisie à la fin de la partie.
+- **Demande** : générer un fichier JSON contenant les fonctionnalités, les difficultés estimées et la règle choisie.
 - **Résultat** : fonctionnalité intégrée.
 - **Ce que nous avons vérifié** : exécution des tests existants, téléchargement du fichier JSON et ajout d'un exemple dans `exemples/export-final.json`.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : utilisation d'un contrôleur séparé pour le téléchargement afin de ne pas surcharger le contrôleur principal. La génération du JSON est réalisée dans la partie métier.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : utilisation d'un contrôleur séparé pour le téléchargement afin de ne pas surcharger le contrôleur principal.
 
-### 2026-12-19 : sauvegarde de la partie avec la carte café (US-08)
+### 2026-12-19 — Sauvegarde avec la carte café (US-08)
 
-- **Demande (résumé fidèle)** : détecter lorsque tous les joueurs choisissent la carte café et permettre la sauvegarde de la partie au format JSON.
+- **Demande** : détecter lorsque tous les joueurs choisissent la carte café et permettre la sauvegarde de la partie.
 - **Résultat** : fonctionnalité intégrée.
-- **Ce que nous avons vérifié** : les 19 tests existants sont passés. Essai manuel avec deux joueurs et vérification du fichier de sauvegarde. La première fonctionnalité avait une difficulté de 13 et la partie était interrompue sur la deuxième fonctionnalité.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : ajout d'une vérification de l'unanimité café pour distinguer une pause d'un simple désaccord entre les joueurs. Les votes café ne sont pas conservés dans la sauvegarde pour éviter de redéclencher la pause à la reprise.
+- **Ce que nous avons vérifié** : 19 tests existants réussis et essai manuel avec deux joueurs. Lors du premier essai, la première fonctionnalité avait une difficulté de 13 et la partie était interrompue sur la deuxième fonctionnalité.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : ajout d'une vérification de l'unanimité café pour distinguer une pause d'un simple désaccord. Les votes café ne sont pas conservés pour éviter de redéclencher la pause à la reprise.
 
-### 2026-12-19 : reprise d'une partie sauvegardée (US-09)
+### 2026-12-19 — Reprise d'une partie (US-09)
 
-- **Demande (résumé fidèle)** : permettre aux joueurs de reprendre une partie à partir d'un fichier de sauvegarde JSON depuis le menu principal.
+- **Demande** : permettre la reprise d'une partie à partir d'une sauvegarde JSON depuis le menu principal.
 - **Résultat** : fonctionnalité intégrée.
 - **Ce que nous avons vérifié** : chargement du fichier de sauvegarde depuis le menu principal et reprise de la partie.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : distinction entre le chargement d'un backlog et celui d'une sauvegarde, car les deux fichiers JSON ont des structures différentes. Les informations de la partie sont restaurées et les anciens votes sont supprimés pour recommencer le vote.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : séparation du chargement d'un backlog et de celui d'une sauvegarde car les deux fichiers ont des structures différentes.
 
-### 2026-12-19 : historique des tours de vote (US-10)
+### 2026-12-19 — Historique des votes (US-10)
 
-- **Demande (résumé fidèle)** : conserver les informations des anciens tours de vote pour suivre l'évolution des estimations d'une fonctionnalité.
+- **Demande** : conserver les informations des anciens tours de vote pour suivre l'évolution des estimations.
 - **Résultat** : création de la structure `HistoriqueTour`.
-- **Ce que nous avons vérifié** : la structure proposée contient le numéro du tour, les votes, la fonctionnalité concernée, la valeur retenue et l'indication de la pause café. L'affichage complet de l'historique reste à vérifier.
-- **Ce que nous avons changé ou rejeté, et pourquoi** : utilisation de `List.copyOf()` pour conserver une copie des votes et éviter que les anciens résultats soient modifiés.
+- **Ce que nous avons vérifié** : présence du numéro du tour, des votes, de la fonctionnalité concernée, de la valeur retenue et de l'indication de la pause café. L'affichage complet reste à vérifier.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : utilisation de `List.copyOf()` pour conserver une copie des votes et éviter de modifier les anciens résultats.
 
-### 2026-12-19 : amélioration de l'interface graphique
+### 2026-12-19 — Amélioration de l'interface graphique
 
-- **Demande (résumé fidèle)** : améliorer le design des pages avec du HTML et du CSS, ajouter des cartes de vote interactives, une barre de progression et une mascotte animée en JavaScript.
+- **Demande** : améliorer les pages avec du HTML et du CSS, ajouter des cartes de vote interactives, une barre de progression et une mascotte animée.
 - **Résultat** : partiellement fonctionnel.
 - **Ce que nous avons vérifié** : affichage de la page d'accueil, des formulaires et des cartes de vote dans le navigateur.
 - **Ce que nous avons changé ou rejeté, et pourquoi** : correction de l'emplacement des dossiers CSS et JavaScript. Le changement d'expression de la mascotte au survol des cartes reste à corriger.
 
-## Bilan (à compléter en séance 4, 3 lignes)
-- Nombre d'entrées : 15, dont 7 indiquées comme modifiées.
-- Tâches où l'IA a fait gagner du temps : développement des fonctionnalités Java, gestion des fichiers JSON, configuration de la CI et création des interfaces.
-- Tâches où l'IA a fait perdre du temps : correction des erreurs d'intégration, problèmes liés aux chemins des fichiers CSS et JavaScript et fonctionnement de la mascotte.
+### 2026-12-20 — Rétrospective du projet
+
+- **Demande** : organiser nos notes sur les séances, la programmation en binôme et le travail à distance.
+- **Résultat** : ChatGPT a proposé une rédaction des deux parties de la rétrospective.
+- **Ce que nous avons vérifié** : les informations sur notre organisation ont été fournies à partir de notre expérience du projet.
+- **Limite** : les durées réelles de développement de chaque user story restent à confirmer.
+
+### 2026-12-20 — Mise à jour du README et du journal IA
+
+- **Demande** : relire et compléter les documents à partir des informations du projet.
+- **Résultat** : préparation des deux fichiers Markdown et mise à jour du bilan.
+- **Ce que nous avons vérifié** : comparaison avec les informations du projet, les commandes Maven et les exemples JSON.
+- **Ce que nous avons changé ou rejeté, et pourquoi** : mise à jour de la difficulté de la première fonctionnalité dans l'exemple de sauvegarde du README pour correspondre au dernier fichier enregistré.
+
+## Bilan
+
+- **Nombre d'entrées** : 18 entrées, dont 7 indiquées comme modifiées. Ce nombre correspond aux tâches et ne permet pas de compter séparément toutes les propositions corrigées ou rejetées.
+- **Tâches où l'IA nous a fait gagner du temps** : développement des fonctionnalités Java, gestion des fichiers JSON, configuration de la CI, JavaDoc et création des interfaces graphiques.
+- **Tâches où l'IA nous a fait perdre du temps** : correction des erreurs d'intégration, problèmes liés aux chemins des fichiers CSS et JavaScript et fonctionnement de la mascotte.
