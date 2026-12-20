@@ -1,4 +1,3 @@
-
 # nom du workflow
 name: CI
 
@@ -33,3 +32,15 @@ jobs:
       # si un test échoue, la CI devient rouge
       # -B rend l'affichage plus lisible dans les journaux
       - run: mvn -B test
+
+      # génère la documentation JavaDoc
+      - run: mvn -B javadoc:javadoc
+
+      # permet de télécharger la documentation depuis GitHub Actions
+      - uses: actions/upload-artifact@v4
+        with:
+          name: javadoc
+          path: |
+            target/reports/apidocs/
+            target/site/apidocs/
+          if-no-files-found: error

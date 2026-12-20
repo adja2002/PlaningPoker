@@ -1,0 +1,22 @@
+{
+  "joueurs" : [ "ANA", "bob" ],
+  "regle" : "STRICTE",
+  "numeroTour" : 1,
+  "indexFonctionnalite" : 1,
+  "backlog" : {
+    "fonctionnalites" : [ {
+      "id" : "F1",
+      "titre" : "Rechercher un livre par titre",
+      "difficulte" : "40"
+    }, {
+      "id" : "F2",
+      "titre" : "Emprunter un livre disponible",
+      "difficulte" : null
+    }, {
+      "id" : "F3",
+      "titre" : "Recevoir un rappel avant la date de retour",
+      "difficulte" : null
+    } ],
+    "projet" : "Bibliothèque en ligne"
+  }
+}

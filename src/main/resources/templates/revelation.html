@@ -1,21 +1,159 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>CAPI</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Résultats - Planning Poker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<h1>Révélation des votes</h1>
-<p>Fonctionnalité : <strong th:text="${fonctionnalite.titre}"></strong></p>
-<table border="1">
-    <tr><th>Joueur</th><th>Carte</th></tr>
-    <tr th:each="carte, etat : ${votes}">
-        <td th:text="${joueurs[etat.index].pseudo}"></td>
-        <td th:text="${carte}"></td>
-    </tr>
-</table>
-<form action="/nouveau-tour" method="post">
-    <button type="submit">Nouveau tour</button>
-</form>
+
+<header class="navbar">
+    <a href="/" class="logo">
+        <div class="logo-cartes" aria-hidden="true"></div>
+        <div>Planning <span>Poker</span></div>
+    </a>
+
+    <span class="badge">
+        Tour <span th:text="${numeroTour}"></span>
+    </span>
+</header>
+
+<main class="conteneur">
+
+    <section class="presentation">
+        <h1>Révélation des <span>votes</span></h1>
+        <p>Découvrez les estimations de votre équipe.</p>
+    </section>
+
+    <section class="carte">
+
+        <div class="entete-partie">
+            <h2 th:text="${fonctionnalite.titre}"></h2>
+            <span class="badge" th:text="${regle}"></span>
+        </div>
+
+        <div class="tableau">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Joueur</th>
+                    <th>Carte choisie</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="carte, etat : ${votes}">
+
+                    <td th:text="${joueurs[etat.index].pseudo}"></td>
+
+                    <td>
+                        <span class="valeur-vote"
+                              th:text="${carte == 'café' ? '☕' : carte}">
+                        </span>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <!-- Pause café -->
+        <div class="resultat pause" th:if="${pauseCafe}">
+
+            <div class="grande-icone">☕</div>
+
+            <h2>Une petite pause ?</h2>
+
+            <p>
+                Toute l'équipe a choisi la carte café.
+                Sauvegardez votre partie pour la reprendre plus tard.
+            </p>
+
+            <div class="actions">
+
+                <form action="/sauvegarde" method="get">
+                    <button class="btn btn-cafe" type="submit">
+                        Télécharger la sauvegarde
+                    </button>
+                </form>
+
+                <a href="/" class="btn btn-secondaire">
+                    Retour à l'accueil
+                </a>
+
+            </div>
+
+        </div>
+
+        <div th:unless="${pauseCafe}">
+
+            <!-- Estimation validée -->
+            <div class="resultat succes"
+                 th:if="${resultat.valide()}">
+
+                <h2>✓ Estimation validée !</h2>
+
+                <div class="grande-valeur"
+                     th:text="${resultat.valeur()}">
+                </div>
+
+                <p>Difficulté retenue pour cette fonctionnalité</p>
+
+                <div class="actions">
+
+                    <form action="/fonctionnalite-suivante"
+                          method="post">
+
+                        <button class="btn btn-vert"
+                                type="submit"
+                                th:unless="${derniereFonctionnalite}">
+                            Fonctionnalité suivante →
+                        </button>
+
+                        <button class="btn btn-vert"
+                                type="submit"
+                                th:if="${derniereFonctionnalite}">
+                            Terminer la partie ✓
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <!-- Nouveau tour -->
+            <div class="resultat refus"
+                 th:unless="${resultat.valide()}">
+
+                <h2>Un nouveau tour est nécessaire</h2>
+
+                <p>
+                    Prenez un moment pour discuter de vos estimations
+                    avant de voter à nouveau.
+                </p>
+
+                <div class="actions">
+
+                    <form action="/nouveau-tour" method="post">
+                        <button class="btn" type="submit">
+                            Recommencer le vote →
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
 </body>
 </html>

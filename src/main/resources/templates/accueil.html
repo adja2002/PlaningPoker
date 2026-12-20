@@ -1,16 +1,163 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
-    <title>CAPI</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Planning Poker - Accueil</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
-<h1>CAPI — Planning poker</h1>
-<form action="/pseudos" method="post">
-    <label>Nombre de joueurs :
-        <input type="number" name="nombreJoueurs" min="1" max="10" required>
-    </label>
-    <button type="submit">Suivant</button>
-</form>
+
+<!-- Barre de navigation -->
+<header class="navbar">
+
+    <a href="/" class="logo">
+        <div class="logo-cartes" aria-hidden="true"></div>
+        <div>Planning <span>Poker</span></div>
+    </a>
+
+    <a href="/" class="lien-menu">Accueil</a>
+
+</header>
+
+<main class="conteneur">
+
+    <!-- Présentation de l'application -->
+    <section class="presentation">
+
+        <h1>
+            Estimez ensemble,<br>
+            <span>avancez en équipe.</span>
+        </h1>
+
+        <p>
+            Lancez une partie de Planning Poker pour estimer
+            les fonctionnalités de votre projet en équipe.
+        </p>
+
+    </section>
+
+    <!-- Message d'erreur -->
+    <div th:if="${erreur}"
+         class="message-erreur"
+         role="alert"
+         th:text="${erreur}">
+    </div>
+
+    <div class="grille-accueil">
+
+        <!-- Création d'une nouvelle partie -->
+        <section class="carte">
+
+            <div class="icone">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     aria-hidden="true">
+
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v8M8 12h8"></path>
+
+                </svg>
+
+            </div>
+
+            <h2>Nouvelle partie</h2>
+
+            <p>
+                Réunissez votre équipe et commencez
+                une nouvelle session d'estimation.
+            </p>
+
+            <form action="/pseudos" method="post">
+
+                <label for="nombreJoueurs">
+                    Nombre de joueurs
+                </label>
+
+                <input type="number"
+                       id="nombreJoueurs"
+                       name="nombreJoueurs"
+                       min="1"
+                       max="10"
+                       value="3"
+                       required>
+
+                <button type="submit" class="btn">
+                    Commencer la partie →
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Reprise d'une partie sauvegardée -->
+        <section class="carte">
+
+            <div class="icone icone-verte">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+
+                    <path d="M12 16V4"></path>
+                    <path d="M7 9l5-5 5 5"></path>
+                    <path d="M4 16v4h16v-4"></path>
+
+                </svg>
+
+            </div>
+
+            <h2>Reprendre une partie</h2>
+
+            <p>
+                Importez votre sauvegarde JSON et reprenez
+                votre partie là où vous l'avez laissée.
+            </p>
+
+            <form action="/reprise"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <label for="fichier">
+                    Fichier de sauvegarde
+                </label>
+
+                <input type="file"
+                       id="fichier"
+                       name="fichier"
+                       accept=".json"
+                       required>
+
+                <button type="submit"
+                        class="btn btn-secondaire">
+                    Reprendre la partie →
+                </button>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    Planning Poker · Projet CAPI · Université Lumière Lyon 2
+</footer>
+
 </body>
 </html>

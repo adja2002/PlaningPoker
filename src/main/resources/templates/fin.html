@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Bilan - Planning Poker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">
+        <div class="logo-cartes" aria-hidden="true"></div>
+        <div>Planning <span>Poker</span></div>
+    </a>
+
+    <a href="/" class="lien-menu">Accueil</a>
+</header>
+
+<main class="conteneur">
+
+    <section class="presentation">
+
+        <div class="grande-icone">🏆</div>
+
+        <h1>Bravo à toute <span>l'équipe !</span></h1>
+
+        <p>
+            Toutes les fonctionnalités de votre projet
+            ont été estimées.
+        </p>
+
+    </section>
+
+    <section class="carte">
+
+        <h2 th:text="${backlog.projet}"></h2>
+
+        <p>Voici le bilan de votre partie.</p>
+
+        <!-- Résumé de la partie -->
+        <div class="resume">
+
+            <div class="resume-item">
+                <strong th:text="${joueurs.size()}"></strong>
+                <span>Joueurs</span>
+            </div>
+
+            <div class="resume-item">
+                <strong th:text="${backlog.fonctionnalites.size()}">
+                </strong>
+                <span>Fonctionnalités estimées</span>
+            </div>
+
+            <div class="resume-item">
+                <strong th:text="${regle}"></strong>
+                <span>Règle utilisée</span>
+            </div>
+
+        </div>
+
+        <div class="progression">
+            <progress value="100" max="100"
+                      aria-label="Partie terminée">
+            </progress>
+        </div>
+
+        <h2>Résultats des estimations</h2>
+
+        <div class="tableau">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Identifiant</th>
+                    <th>Fonctionnalité</th>
+                    <th>Difficulté</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="f : ${backlog.fonctionnalites}">
+
+                    <td>
+                        <span class="badge"
+                              th:text="${f.id}"></span>
+                    </td>
+
+                    <td th:text="${f.titre}"></td>
+
+                    <td>
+                        <span class="valeur-vote"
+                              th:text="${f.difficulte}">
+                        </span>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="actions">
+
+            <form action="/export" method="get">
+                <button type="submit" class="btn">
+                    ↓ Télécharger les résultats JSON
+                </button>
+            </form>
+
+            <a href="/" class="btn btn-secondaire">
+                Nouvelle partie
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

@@ -1,21 +1,75 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>CAPI</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Backlog - Planning Poker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<form action="/vote" method="get">
-    <button type="submit">Commencer le vote</button>
-</form>
 <body>
-<h1 th:text="${backlog.projet}"></h1>
-<p><span th:text="${backlog.fonctionnalites.size()}"></span> fonctionnalités à estimer.</p>
 
-<h2>Fonctionnalité à estimer</h2>
-<p>
-    <strong th:text="${fonctionnalite.id}"></strong> :
-    <span th:text="${fonctionnalite.titre}"></span>
-</p>
+<header class="navbar">
+    <a href="/" class="logo">
+        <div class="logo-cartes" aria-hidden="true"></div>
+        <div>Planning <span>Poker</span></div>
+    </a>
+    <a href="/" class="lien-menu">Accueil</a>
+</header>
+
+<main class="conteneur">
+
+    <section class="presentation">
+        <h1>Votre projet est <span>prêt !</span></h1>
+        <p>Votre backlog a été chargé avec succès.</p>
+    </section>
+
+    <section class="carte">
+
+        <div class="entete-partie">
+            <h2 th:text="${backlog.projet}"></h2>
+
+            <span class="badge">
+                <span th:text="${backlog.fonctionnalites.size()}"></span>
+                fonctionnalité(s)
+            </span>
+        </div>
+
+        <!-- Liste des fonctionnalités -->
+        <div class="tableau">
+            <table>
+                <thead>
+                <tr>
+                    <th>Identifiant</th>
+                    <th>Fonctionnalité</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="f : ${backlog.fonctionnalites}">
+                    <td>
+                        <span class="badge" th:text="${f.id}"></span>
+                    </td>
+                    <td th:text="${f.titre}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info">
+            Première fonctionnalité à estimer :
+            <strong th:text="${fonctionnalite.titre}"></strong>
+        </div>
+
+        <form action="/vote" method="get">
+            <button type="submit" class="btn">
+                Commencer le vote →
+            </button>
+        </form>
+
+    </section>
+
+</main>
+
 </body>
 </html>

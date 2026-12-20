@@ -1,16 +1,148 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>CAPI</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vote - Planning Poker</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+
+    <script th:src="@{/js/poky.js}" defer></script>
 </head>
+
 <body>
-<h1>Au tour de <span th:text="${joueur.pseudo}"></span></h1>
-<p>Fonctionnalité : <strong th:text="${fonctionnalite.titre}"></strong></p>
-<p>Choisissez votre carte. Les autres joueurs ne la verront qu'à la révélation.</p>
-<form action="/vote" method="post">
-    <button th:each="carte : ${cartes}" type="submit" name="carte"
-            th:value="${carte}" th:text="${carte}"></button>
-</form>
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+        <div class="logo-cartes" aria-hidden="true"></div>
+        <div>Planning <span>Poker</span></div>
+    </a>
+
+    <span class="badge">
+        Tour <span th:text="${numeroTour}"></span>
+    </span>
+
+</header>
+
+<main class="conteneur">
+
+    <section class="carte">
+
+        <div class="entete-partie">
+
+            <span class="badge">
+                Fonctionnalité
+                <span th:text="${numeroFonctionnalite}"></span>
+                sur
+                <span th:text="${totalFonctionnalites}"></span>
+            </span>
+
+            <span class="badge">
+                Règle :
+                <span th:text="${regle}"></span>
+            </span>
+
+        </div>
+
+        <!-- Barre de progression -->
+        <div class="progression">
+
+            <progress th:value="${numeroFonctionnalite - 1}"
+                      th:max="${totalFonctionnalites}"
+                      aria-label="Fonctionnalités terminées">
+            </progress>
+
+        </div>
+
+        <!-- Fonctionnalité actuelle -->
+        <div class="fonctionnalite">
+
+            <small th:text="${fonctionnalite.id}"></small>
+
+            <h2 th:text="${fonctionnalite.titre}"></h2>
+
+        </div>
+
+        <div class="zone-vote">
+
+            <!-- Mascotte Poky -->
+            <div class="poky-container" aria-hidden="true">
+
+                <div class="poky" id="poky">
+
+                    <div class="poky-bras bras-gauche"></div>
+
+                    <div class="poky-bras bras-droite"></div>
+
+                    <div class="poky-yeux">
+
+                        <div class="poky-oeil"></div>
+
+                        <div class="poky-oeil"></div>
+
+                    </div>
+
+                    <div class="poky-joue joue-gauche"></div>
+
+                    <div class="poky-joue joue-droite"></div>
+
+                    <div class="poky-bouche"></div>
+
+                </div>
+
+                <div class="poky-ombre"></div>
+
+                <div class="poky-message" id="poky-message">
+                    À toi de choisir ta carte ! 💜
+                </div>
+
+            </div>
+
+            <!-- Informations sur le joueur -->
+            <h2>
+                À toi de jouer,
+                <span class="nom-joueur"
+                      th:text="${joueur.pseudo}"></span> !
+            </h2>
+
+            <p>
+                Choisis une carte pour estimer la difficulté.
+                Ton vote restera secret jusqu'à la révélation.
+            </p>
+
+            <div class="info" th:if="${numeroTour == 1}">
+                Premier tour : l'unanimité est obligatoire.
+            </div>
+
+            <!-- Cartes de Planning Poker -->
+            <form action="/vote"
+                  method="post"
+                  class="cartes-vote">
+
+                <button th:each="carte : ${cartes}"
+                        type="submit"
+                        name="carte"
+                        class="carte-vote"
+                        th:classappend="${carte == 'café' ? 'carte-cafe' :
+                            (carte == '?' ? 'carte-question' : '')}"
+                        th:value="${carte}"
+                        th:attr="data-valeur=${carte == 'café' ? '☕' : carte},
+                                 aria-label=${'Voter ' + carte}"
+                        th:text="${carte == 'café' ? '☕' : carte}">
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
 </body>
 </html>
